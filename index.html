@@ -27,8 +27,8 @@
     }
 
     html, body {
-      width: 100%;
-      height: 100dvh;
+      width: 100vw;
+      height: 100vh;
       background-color: var(--void);
       color: var(--text);
       font-family: 'Cairo', sans-serif;
@@ -70,12 +70,12 @@
     .cockpit-frame {
       position: relative;
       z-index: 5;
-      width: 100%;
-      height: 100dvh;
+      width: 100vw;
+      height: 100vh;
       padding: 10px 12px;
       display: grid;
       grid-template-columns: 215px 1fr;
-      grid-template-rows: 60px 1fr;
+      grid-template-rows: 60px calc(100vh - 90px);
       gap: 10px;
     }
 
@@ -148,7 +148,7 @@
       box-shadow: none;
     }
 
-    /* الشريط العلوي: بدون clip-path حتى لا يقص القائمة المنسدلة */
+    /* الشريط العلوي */
     .top-telemetry-deck {
       grid-column: 1 / -1;
       display: flex;
@@ -191,18 +191,9 @@
       color: var(--muted);
     }
 
-    /* قائمة القنوات المنسدلة (تظهر الآن بوضوح فوق جميع العناصر) */
-    .channels-dropdown-wrap {
-      position: relative;
-      display: inline-block;
-      z-index: 250;
-    }
-
     .channels-dropdown-menu {
       position: fixed;
       top: 72px;
-      left: 50%;
-      transform: translateX(-50%);
       width: 260px;
       background: rgba(6, 9, 16, 0.98);
       border: 1.5px solid var(--gold-bright);
@@ -262,6 +253,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      height: 100%;
     }
 
     .pod-header {
@@ -332,18 +324,18 @@
       direction: ltr;
     }
 
-    /* شاشة العرض الهولوجرامية العملاقة تملأ المساحة بالكامل */
+    /* شاشة العرض الهولوجرامية العملاقة */
     .main-viewport-hull {
       padding: 6px;
       display: flex;
       flex-direction: column;
       position: relative;
+      height: 100%;
       overflow: hidden;
     }
 
     .holo-screen-canvas {
       position: relative;
-      flex: 1;
       width: 100%;
       height: 100%;
       background: #020305;
@@ -426,7 +418,7 @@
       background: #000;
     }
 
-    /* وضع بروجكتر الهولوجرام يملأ كامل المساحة */
+    /* وضع بروجكتر الهولوجرام: يظهر التصميم كاملاً من الأعلى للأسفل بدون قص */
     .holo-projector-mode {
       display: none;
       flex-direction: column;
@@ -437,6 +429,7 @@
       background: radial-gradient(ellipse at 50% 85%, rgba(212, 175, 55, 0.18) 0%, #020305 72%);
       position: relative;
       z-index: 10;
+      overflow: hidden;
     }
 
     .holo-projector-mode.active {
@@ -455,8 +448,8 @@
 
     .gyro-orbit-1 {
       position: absolute;
-      width: 360px;
-      height: 360px;
+      width: 380px;
+      height: 380px;
       border-radius: 50%;
       border: 1.5px dashed rgba(212, 175, 55, 0.35);
       animation: rotCW 26s linear infinite;
@@ -464,8 +457,8 @@
 
     .gyro-orbit-2 {
       position: absolute;
-      width: 260px;
-      height: 260px;
+      width: 280px;
+      height: 280px;
       border-radius: 50%;
       border: 2px solid rgba(255, 226, 138, 0.4);
       border-left-color: transparent;
@@ -477,24 +470,27 @@
       position: relative;
       z-index: 3;
       width: 100%;
-      height: 100%;
+      height: 92%;
       display: flex;
       justify-content: center;
       align-items: center;
     }
 
-    /* ملء كامل شاشة العرض الهولوجرامية بدون حواف جانبية */
+    /* إظهار الفيديو كاملاً بدون قص من الأسفل مع تذويب ناعم للحواف الجانبية */
     #holoProjectorVideo {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: center 22%;
+      max-height: 100%;
+      object-fit: contain;
+      object-position: center center;
       transition: opacity 0.25s ease;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%);
     }
 
     .projector-emitter-base {
       position: absolute;
-      bottom: 14px;
+      bottom: 10px;
       z-index: 4;
       display: flex;
       flex-direction: column;
@@ -504,7 +500,7 @@
 
     .emitter-lens {
       width: 180px;
-      height: 14px;
+      height: 12px;
       border-radius: 50%;
       background: radial-gradient(ellipse at center, #fff3c4 0%, #d4af37 50%, transparent 80%);
       box-shadow: 0 0 35px rgba(212, 175, 55, 0.95);
@@ -514,7 +510,7 @@
       position: absolute;
       top: -8px;
       width: 260px;
-      height: 30px;
+      height: 28px;
       border-radius: 50%;
       border: 1px dashed rgba(212, 175, 55, 0.5);
       animation: rotCW 14s linear infinite;
@@ -528,7 +524,7 @@
       top: 76px;
       left: 20px;
       width: 350px;
-      max-height: calc(100dvh - 95px);
+      max-height: calc(100vh - 95px);
       z-index: 300;
       background: rgba(6, 9, 16, 0.97);
       border: 1.5px solid var(--gold);
@@ -591,7 +587,6 @@
 
   <audio id="adhanAudio" preload="auto" src="https://www.islamcan.com/audio/adhan/azan1.mp3"></audio>
 
-  <!-- قائمة القنوات المنسدلة خارج الشريط لضمان عدم قصّها أبداً -->
   <div class="channels-dropdown-menu" id="channelsDropdownMenu">
     <button class="ch-menu-item" onclick="selectChannel('quran', '🕋 القرآن الكريم (مكة)', this)">
       <span>🕋 القرآن الكريم (مكة)</span><span>LIVE</span>
@@ -614,7 +609,6 @@
   </div>
 
   <div class="cockpit-frame">
-    <!-- 1. الشريط العلوي الموحّد -->
     <header class="sci-panel top-telemetry-deck">
       <div class="chrono-group">
         <div class="chrono-digits" id="chronoDigits">00:00:00</div>
@@ -625,12 +619,10 @@
       </div>
 
       <div class="deck-tools-bar">
-        <!-- زر مستقل لشاشة الهولوجرام -->
         <button class="space-key active" id="holoModeBtn" onclick="selectChannel('projector', '⚛️ شاشة الهولوجرام', null)">
           ⚛️ الهولوجرام
         </button>
 
-        <!-- زر القنوات المنسدل -->
         <button class="space-key" id="channelsDropdownBtn" onclick="toggleChannelsMenu(event)">
           📡 القنوات ▾
         </button>
@@ -644,7 +636,6 @@
       </div>
     </header>
 
-    <!-- 2. عمود الصلاة المدمج -->
     <aside class="sci-panel sci-panel-clipped prayer-nav-pod">
       <div class="pod-header">
         <span>◈ منارة الصلاة</span>
@@ -669,7 +660,6 @@
       <button class="space-key" style="width:100%;font-size:11px;padding:6px;" onclick="testAdhan()">اختبار الأذان</button>
     </aside>
 
-    <!-- 3. شاشة العرض الهولوجرامية العملاقة -->
     <main class="sci-panel sci-panel-clipped main-viewport-hull">
       <div class="holo-screen-canvas">
         <div class="active-channel-hud-tag" id="activeChannelTag">⚛️ شاشة الهولوجرام • ACTIVE</div>
@@ -679,7 +669,6 @@
         <div class="hud-reticle-corner rc-br"></div>
         <div class="laser-sweep"></div>
 
-        <!-- 1) وضع بروجكتر الهولوجرام الافتراضي (يملأ كامل الشاشة) -->
         <div class="holo-projector-mode active" id="holoProjectorView">
           <div class="holo-bg-rings">
             <div class="gyro-orbit-1"></div>
@@ -694,7 +683,6 @@
           </div>
         </div>
 
-        <!-- 2) وضع البث المباشر للقنوات -->
         <div class="stream-stage-box" id="streamStageBox">
           <video id="tvStreamVideo" controls autoplay playsinline style="display:none;"></video>
           <iframe id="tvStreamIframe" allow="autoplay; encrypted-media; fullscreen" allowfullscreen style="display:none;"></iframe>
@@ -703,7 +691,6 @@
     </main>
   </div>
 
-  <!-- نافذة الأدوات العائمة -->
   <div class="inscreen-drawer" id="holoDrawer">
     <div class="drawer-header">
       <span id="drawerTitle" style="font-weight:800;color:var(--gold-bright);font-size:13px;">وحدة النظام</span>
@@ -713,7 +700,6 @@
   </div>
 
   <script>
-    /* 1. الصوت الفضائي للأزرار */
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     function playSciFiClick() {
       try {
@@ -735,7 +721,6 @@
       if (e.target.closest('.space-key') || e.target.closest('.ch-menu-item')) playSciFiClick();
     });
 
-    /* 2. خلفية النجوم */
     const starCanvas = document.getElementById('starfield');
     const sCtx = starCanvas.getContext('2d');
     let stars = [];
@@ -766,7 +751,6 @@
     }
     drawStars();
 
-    /* 3. الساعة والتاريخ */
     function updateChrono() {
       const now = new Date();
       document.getElementById('chronoDigits').innerText = now.toLocaleTimeString('en-US', {
@@ -784,7 +768,6 @@
     setInterval(updateChrono, 1000);
     updateChrono();
 
-    /* 4. بروجكتر الهولوجرام الثلاثي */
     const HOLO_PLAYLIST = [
       "logo-reveal.mp4",
       "video_1.mp4.mp4",
@@ -812,7 +795,6 @@
       });
     }
 
-    /* 5. مشغّل القنوات المدمج والقائمة المنسدلة */
     const CHANNELS_CONFIG = {
       quran: {
         type: 'iframe',
@@ -918,7 +900,6 @@
       }
     }
 
-    /* 6. مواقيت الصلاة والأذان */
     let prayerData = null;
     let adhanActive = true;
     let lastAdhanStamp = '';
@@ -1009,7 +990,6 @@
       videoPlayer.muted = false;
     }
 
-    /* 7. الأدوات الثلاث (المهام، الحاسبة، المؤقت) */
     let focusInterval = null;
     let focusSeconds = 1500;
 
