@@ -11,7 +11,7 @@
   <style>
     :root {
       --void: #030407;
-      --hull: rgba(8, 12, 20, 0.86);
+      --hull: rgba(8, 12, 20, 0.88);
       --gold: #d4af37;
       --gold-bright: #ffe28a;
       --gold-dim: rgba(212, 175, 55, 0.3);
@@ -27,8 +27,8 @@
     }
 
     html, body {
-      width: 100vw;
-      height: 100vh;
+      width: 100%;
+      height: 100%;
       background-color: var(--void);
       color: var(--text);
       font-family: 'Cairo', sans-serif;
@@ -67,16 +67,18 @@
       pointer-events: none;
     }
 
+    /* تثبيت الإطار داخل المساحة المرئية الفعلية 100% لمنع خروج الشريط العلوي أو السفلي */
     .cockpit-frame {
-      position: relative;
+      position: fixed;
+      inset: 0;
       z-index: 5;
-      width: 100vw;
-      height: 100vh;
-      padding: 10px 12px;
+      width: 100%;
+      height: 100%;
+      padding: 8px 10px;
       display: grid;
-      grid-template-columns: 215px 1fr;
-      grid-template-rows: 60px calc(100vh - 90px);
-      gap: 10px;
+      grid-template-columns: 210px 1fr;
+      grid-template-rows: 54px minmax(0, 1fr);
+      gap: 8px;
     }
 
     .sci-panel {
@@ -91,10 +93,10 @@
 
     .sci-panel-clipped {
       clip-path: polygon(
-        12px 0, calc(100% - 12px) 0,
-        100% 12px, 100% calc(100% - 12px),
-        calc(100% - 12px) 100%, 12px 100%,
-        0 calc(100% - 12px), 0 12px
+        10px 0, calc(100% - 10px) 0,
+        100% 10px, 100% calc(100% - 10px),
+        calc(100% - 10px) 100%, 10px 100%,
+        0 calc(100% - 10px), 0 10px
       );
     }
 
@@ -103,17 +105,17 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 7px 12px;
+      gap: 5px;
+      padding: 6px 11px;
       background: linear-gradient(180deg, rgba(24, 28, 38, 0.94) 0%, rgba(10, 12, 18, 0.98) 100%);
       border: 1px solid rgba(212, 175, 55, 0.42);
       color: var(--gold-bright);
       font-family: 'Cairo', sans-serif;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
-      clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+      clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
       box-shadow: inset 0 1px 0 rgba(255, 226, 138, 0.25), 0 4px 12px rgba(0, 0, 0, 0.7);
       transition: all 0.16s ease;
     }
@@ -124,17 +126,11 @@
       height: 5px;
       border-radius: 50%;
       background: rgba(212, 175, 55, 0.5);
-      box-shadow: 0 0 6px rgba(212, 175, 55, 0.5);
     }
 
     .space-key:hover {
-      background: linear-gradient(180deg, rgba(45, 38, 18, 0.95) 0%, rgba(18, 15, 8, 0.98) 100%);
       border-color: var(--gold-bright);
-      box-shadow: 0 0 16px rgba(212, 175, 55, 0.35);
-    }
-
-    .space-key:active {
-      transform: scale(0.96);
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.35);
     }
 
     .space-key.active {
@@ -145,41 +141,40 @@
 
     .space-key.active::after {
       background: #050505;
-      box-shadow: none;
     }
 
-    /* الشريط العلوي */
+    /* الشريط العلوي المدمج والثابت */
     .top-telemetry-deck {
       grid-column: 1 / -1;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 0 16px;
-      gap: 10px;
-      border-radius: 10px;
+      padding: 0 14px;
+      gap: 8px;
+      border-radius: 8px;
       z-index: 200;
     }
 
     .chrono-group {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
 
     .chrono-digits {
       font-family: 'Orbitron', sans-serif;
-      font-size: 21px;
+      font-size: 19px;
       font-weight: 900;
       color: var(--gold-bright);
-      text-shadow: 0 0 16px rgba(212, 175, 55, 0.5);
+      text-shadow: 0 0 14px rgba(212, 175, 55, 0.5);
       direction: ltr;
     }
 
     .chrono-dates {
-      font-size: 11px;
-      line-height: 1.3;
+      font-size: 10.5px;
+      line-height: 1.25;
       border-right: 1px solid var(--gold-dim);
-      padding-right: 12px;
+      padding-right: 10px;
     }
 
     .chrono-dates .hijri {
@@ -191,19 +186,26 @@
       color: var(--muted);
     }
 
+    .deck-tools-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* قائمة القنوات المنسدلة */
     .channels-dropdown-menu {
       position: fixed;
-      top: 72px;
-      width: 260px;
+      top: 64px;
+      width: 250px;
       background: rgba(6, 9, 16, 0.98);
       border: 1.5px solid var(--gold-bright);
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.98), 0 0 30px rgba(212, 175, 55, 0.35);
-      padding: 10px;
+      padding: 8px;
       display: none;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       z-index: 9999;
-      clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
     }
 
     .channels-dropdown-menu.open {
@@ -215,81 +217,66 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 9px 12px;
+      padding: 8px 12px;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(212, 175, 55, 0.22);
       color: #f1f5f9;
       font-family: 'Cairo', sans-serif;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
-      text-align: right;
-      transition: all 0.15s;
     }
 
-    .ch-menu-item:hover {
+    .ch-menu-item:hover, .ch-menu-item.selected {
       background: rgba(212, 175, 55, 0.22);
-      border-color: var(--gold);
-      color: var(--gold-bright);
-    }
-
-    .ch-menu-item.selected {
-      background: linear-gradient(135deg, rgba(255, 226, 138, 0.28), rgba(212, 175, 55, 0.14));
       border-color: var(--gold-bright);
       color: var(--gold-bright);
-      font-weight: 800;
     }
 
-    .deck-tools-bar {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
-
-    /* عمود الصلاة المدمج */
+    /* عمود الصلاة المدمج والمرن */
     .prayer-nav-pod {
-      padding: 12px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      height: 100%;
+      min-height: 0;
+      overflow: hidden;
     }
 
     .pod-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 800;
       color: var(--gold);
       border-bottom: 1px solid var(--gold-dim);
-      padding-bottom: 6px;
+      padding-bottom: 5px;
     }
 
     .beacon-countdown-box {
       background: radial-gradient(circle at center, rgba(212, 175, 55, 0.18) 0%, rgba(8, 10, 16, 0.95) 85%);
       border: 1px solid rgba(212, 175, 55, 0.45);
-      padding: 9px 8px;
+      padding: 7px 6px;
       text-align: center;
-      clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
+      clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
     }
 
     .beacon-countdown-box .lbl {
-      font-size: 10px;
+      font-size: 9.5px;
       color: var(--muted);
     }
 
     .beacon-countdown-box .p-name {
-      font-size: 17px;
+      font-size: 15px;
       font-weight: 900;
       color: var(--gold-bright);
-      line-height: 1.2;
+      line-height: 1.15;
     }
 
     .beacon-countdown-box .p-timer {
       font-family: 'Orbitron', sans-serif;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 800;
       color: #ffffff;
       direction: ltr;
@@ -298,17 +285,17 @@
     .prayer-matrix {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
     }
 
     .matrix-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 6px 10px;
+      padding: 4px 8px;
       background: rgba(255, 255, 255, 0.025);
       border-right: 2px solid transparent;
-      font-size: 12.5px;
+      font-size: 12px;
     }
 
     .matrix-row.active {
@@ -320,7 +307,7 @@
 
     .matrix-row .time {
       font-family: 'Orbitron', sans-serif;
-      font-size: 11.5px;
+      font-size: 11px;
       direction: ltr;
     }
 
@@ -330,7 +317,7 @@
       display: flex;
       flex-direction: column;
       position: relative;
-      height: 100%;
+      min-height: 0;
       overflow: hidden;
     }
 
@@ -344,29 +331,27 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+      clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
     }
 
     .active-channel-hud-tag {
       position: absolute;
-      top: 12px;
-      right: 16px;
+      top: 10px;
+      right: 14px;
       z-index: 25;
       background: rgba(5, 8, 14, 0.85);
       border: 1px solid rgba(212, 175, 55, 0.5);
       padding: 4px 12px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 800;
       color: var(--gold-bright);
-      backdrop-filter: blur(6px);
-      clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
       pointer-events: none;
     }
 
     .hud-reticle-corner {
       position: absolute;
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       border-color: var(--gold);
       border-style: solid;
       z-index: 20;
@@ -384,7 +369,6 @@
       right: 0;
       height: 2px;
       background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.5), transparent);
-      box-shadow: 0 0 14px rgba(212, 175, 55, 0.45);
       z-index: 19;
       pointer-events: none;
       animation: sweepBeam 7s linear infinite;
@@ -418,7 +402,7 @@
       background: #000;
     }
 
-    /* وضع بروجكتر الهولوجرام: يظهر التصميم كاملاً من الأعلى للأسفل بدون قص */
+    /* وضع بروجكتر الهولوجرام: إسقاط هولوجرامي واسع بلا حواف */
     .holo-projector-mode {
       display: none;
       flex-direction: column;
@@ -426,7 +410,7 @@
       justify-content: center;
       width: 100%;
       height: 100%;
-      background: radial-gradient(ellipse at 50% 85%, rgba(212, 175, 55, 0.18) 0%, #020305 72%);
+      background: radial-gradient(ellipse at 50% 80%, rgba(212, 175, 55, 0.2) 0%, #020305 72%);
       position: relative;
       z-index: 10;
       overflow: hidden;
@@ -448,8 +432,8 @@
 
     .gyro-orbit-1 {
       position: absolute;
-      width: 380px;
-      height: 380px;
+      width: 340px;
+      height: 340px;
       border-radius: 50%;
       border: 1.5px dashed rgba(212, 175, 55, 0.35);
       animation: rotCW 26s linear infinite;
@@ -457,8 +441,8 @@
 
     .gyro-orbit-2 {
       position: absolute;
-      width: 280px;
-      height: 280px;
+      width: 240px;
+      height: 240px;
       border-radius: 50%;
       border: 2px solid rgba(255, 226, 138, 0.4);
       border-left-color: transparent;
@@ -470,27 +454,24 @@
       position: relative;
       z-index: 3;
       width: 100%;
-      height: 92%;
+      height: 94%;
       display: flex;
       justify-content: center;
       align-items: center;
     }
 
-    /* إظهار الفيديو كاملاً بدون قص من الأسفل مع تذويب ناعم للحواف الجانبية */
+    /* دمج الفيديو مع الخلفية بدون حواف مستطيلة حادة */
     #holoProjectorVideo {
-      width: 100%;
+      width: 65%;
       height: 100%;
-      max-height: 100%;
       object-fit: contain;
-      object-position: center center;
+      mix-blend-mode: lighten;
       transition: opacity 0.25s ease;
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%);
-      mask-image: linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%);
     }
 
     .projector-emitter-base {
       position: absolute;
-      bottom: 10px;
+      bottom: 8px;
       z-index: 4;
       display: flex;
       flex-direction: column;
@@ -499,7 +480,7 @@
     }
 
     .emitter-lens {
-      width: 180px;
+      width: 170px;
       height: 12px;
       border-radius: 50%;
       background: radial-gradient(ellipse at center, #fff3c4 0%, #d4af37 50%, transparent 80%);
@@ -509,8 +490,8 @@
     .emitter-ring {
       position: absolute;
       top: -8px;
-      width: 260px;
-      height: 28px;
+      width: 250px;
+      height: 26px;
       border-radius: 50%;
       border: 1px dashed rgba(212, 175, 55, 0.5);
       animation: rotCW 14s linear infinite;
@@ -521,17 +502,16 @@
 
     .inscreen-drawer {
       position: fixed;
-      top: 76px;
-      left: 20px;
-      width: 350px;
-      max-height: calc(100vh - 95px);
+      top: 68px;
+      left: 16px;
+      width: 340px;
+      max-height: calc(100% - 85px);
       z-index: 300;
       background: rgba(6, 9, 16, 0.97);
       border: 1.5px solid var(--gold);
-      box-shadow: 0 0 50px rgba(0, 0, 0, 0.95), 0 0 30px rgba(212, 175, 55, 0.25);
+      box-shadow: 0 0 50px rgba(0, 0, 0, 0.95);
       display: none;
       flex-direction: column;
-      clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
     }
 
     .inscreen-drawer.open {
@@ -542,30 +522,29 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 14px;
+      padding: 8px 12px;
       border-bottom: 1px solid var(--gold-dim);
       background: rgba(212, 175, 55, 0.1);
     }
 
     .drawer-body {
-      padding: 14px;
+      padding: 12px;
       overflow-y: auto;
     }
 
     .adhan-holo-alert {
       position: fixed;
-      top: 16px;
+      top: 12px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 500;
       background: rgba(10, 12, 18, 0.96);
       border: 1.5px solid var(--gold-bright);
-      padding: 10px 22px;
+      padding: 8px 20px;
       display: none;
       align-items: center;
       gap: 12px;
       box-shadow: 0 0 40px rgba(212, 175, 55, 0.65);
-      clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0 50%);
     }
 
     .adhan-holo-alert.show {
@@ -657,7 +636,7 @@
         <div class="matrix-row" id="row-Isha"><span>العشاء</span><span class="time" id="t-Isha">--:--</span></div>
       </div>
 
-      <button class="space-key" style="width:100%;font-size:11px;padding:6px;" onclick="testAdhan()">اختبار الأذان</button>
+      <button class="space-key" style="width:100%;font-size:11px;padding:5px;" onclick="testAdhan()">اختبار الأذان</button>
     </aside>
 
     <main class="sci-panel sci-panel-clipped main-viewport-hull">
@@ -835,7 +814,6 @@
       const rect = btn.getBoundingClientRect();
       menu.style.top = (rect.bottom + 8) + 'px';
       menu.style.left = Math.max(12, rect.left) + 'px';
-      menu.style.transform = 'none';
       menu.classList.toggle('open');
     }
 
