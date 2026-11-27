@@ -67,7 +67,6 @@
       pointer-events: none;
     }
 
-    /* تثبيت الإطار داخل المساحة المرئية الفعلية 100% لمنع خروج الشريط العلوي أو السفلي */
     .cockpit-frame {
       position: fixed;
       inset: 0;
@@ -143,7 +142,6 @@
       background: #050505;
     }
 
-    /* الشريط العلوي المدمج والثابت */
     .top-telemetry-deck {
       grid-column: 1 / -1;
       display: flex;
@@ -192,7 +190,6 @@
       gap: 6px;
     }
 
-    /* قائمة القنوات المنسدلة */
     .channels-dropdown-menu {
       position: fixed;
       top: 64px;
@@ -233,7 +230,6 @@
       color: var(--gold-bright);
     }
 
-    /* عمود الصلاة المدمج والمرن */
     .prayer-nav-pod {
       padding: 10px;
       display: flex;
@@ -311,7 +307,6 @@
       direction: ltr;
     }
 
-    /* شاشة العرض الهولوجرامية العملاقة */
     .main-viewport-hull {
       padding: 6px;
       display: flex;
@@ -334,18 +329,40 @@
       clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
     }
 
-    .active-channel-hud-tag {
+    .hud-top-status-bar {
       position: absolute;
       top: 10px;
       right: 14px;
       z-index: 25;
-      background: rgba(5, 8, 14, 0.85);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .active-channel-hud-tag {
+      background: rgba(5, 8, 14, 0.88);
       border: 1px solid rgba(212, 175, 55, 0.5);
       padding: 4px 12px;
       font-size: 11px;
       font-weight: 800;
       color: var(--gold-bright);
       pointer-events: none;
+    }
+
+    .server-switch-btn {
+      display: none;
+      background: rgba(12, 16, 24, 0.92);
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+      padding: 4px 10px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .server-switch-btn.visible {
+      display: inline-block;
     }
 
     .hud-reticle-corner {
@@ -394,7 +411,7 @@
       display: block;
     }
 
-    #tvStreamVideo, #tvStreamIframe {
+    #tvStreamVideo {
       width: 100%;
       height: 100%;
       border: none;
@@ -402,7 +419,6 @@
       background: #000;
     }
 
-    /* وضع بروجكتر الهولوجرام: إسقاط هولوجرامي واسع بلا حواف */
     .holo-projector-mode {
       display: none;
       flex-direction: column;
@@ -460,7 +476,6 @@
       align-items: center;
     }
 
-    /* دمج الفيديو مع الخلفية بدون حواف مستطيلة حادة */
     #holoProjectorVideo {
       width: 65%;
       height: 100%;
@@ -641,7 +656,11 @@
 
     <main class="sci-panel sci-panel-clipped main-viewport-hull">
       <div class="holo-screen-canvas">
-        <div class="active-channel-hud-tag" id="activeChannelTag">⚛️ شاشة الهولوجرام • ACTIVE</div>
+        <div class="hud-top-status-bar">
+          <div class="active-channel-hud-tag" id="activeChannelTag">⚛️ شاشة الهولوجرام • ACTIVE</div>
+          <button class="server-switch-btn" id="serverSwitchBtn" onclick="switchBackupServer()">🔄 تبديل السيرفر</button>
+        </div>
+
         <div class="hud-reticle-corner rc-tl"></div>
         <div class="hud-reticle-corner rc-tr"></div>
         <div class="hud-reticle-corner rc-bl"></div>
@@ -663,8 +682,7 @@
         </div>
 
         <div class="stream-stage-box" id="streamStageBox">
-          <video id="tvStreamVideo" controls autoplay playsinline style="display:none;"></video>
-          <iframe id="tvStreamIframe" allow="autoplay; encrypted-media; fullscreen" allowfullscreen style="display:none;"></iframe>
+          <video id="tvStreamVideo" controls autoplay playsinline></video>
         </div>
       </div>
     </main>
@@ -697,7 +715,7 @@
       } catch (e) {}
     }
     document.addEventListener('click', (e) => {
-      if (e.target.closest('.space-key') || e.target.closest('.ch-menu-item')) playSciFiClick();
+      if (e.target.closest('.space-key') || e.target.closest('.ch-menu-item') || e.target.closest('.server-switch-btn')) playSciFiClick();
     });
 
     const starCanvas = document.getElementById('starfield');
@@ -774,38 +792,42 @@
       });
     }
 
-    const CHANNELS_CONFIG = {
-      quran: {
-        type: 'iframe',
-        url: 'https://www.youtube.com/embed/live_stream?channel=UCos52azQgu2Gw6sj-6IxoBg&autoplay=1'
-      },
-      sunnah: {
-        type: 'iframe',
-        url: 'https://www.youtube.com/embed/live_stream?channel=UC2D2B4C2zX0-n6Y3M5G7z2w&autoplay=1'
-      },
-      ekhbariya: {
-        type: 'hls',
-        url: 'https://shls-live-enc.edgenextcdn.net/out/v1/2821c34c912d425293877b4059a5d32c/index.m3u8'
-      },
-      alarabiya: {
-        type: 'hls',
-        url: 'https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8'
-      },
-      alhadath: {
-        type: 'hls',
-        url: 'https://av.alarabiya.net/alarabiapublish/alhadath.smil/playlist.m3u8'
-      },
-      aljazeera: {
-        type: 'hls',
-        url: 'https://live-hls-web-aja.getaj.net/AJA/index.m3u8'
-      }
+    /* روابط بث مباشر متعددة (سيرفر أساسي + احتياطي لكل قناة) */
+    const CHANNELS_HLS = {
+      quran: [
+        "https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/index.m3u8",
+        "https://win.holol.com/live/quran/playlist.m3u8",
+        "https://cdnamd-hls-globecast.akamaized.net/live/ramdisk/saudi_quran/hls1/saudi_quran.m3u8"
+      ],
+      sunnah: [
+        "https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/index.m3u8",
+        "https://win.holol.com/live/sunnah/playlist.m3u8",
+        "https://cdnamd-hls-globecast.akamaized.net/live/ramdisk/saudi_sunnah/hls1/saudi_sunnah.m3u8"
+      ],
+      ekhbariya: [
+        "https://cdn-globecast.akamaized.net/live/eds/saudi_ekhbaria/hls_roku/index.m3u8",
+        "https://shls-masr-ak.akamaized.net/out/v1/d5036cabf11e45bf9d0db410ca135c18/index.m3u8",
+        "https://cdnamd-hls-globecast.akamaized.net/live/ramdisk/saudi_ekhbaria/hls1/saudi_ekhbaria.m3u8"
+      ],
+      alarabiya: [
+        "https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8"
+      ],
+      alhadath: [
+        "https://av.alarabiya.net/alarabiapublish/alhadath.smil/playlist.m3u8"
+      ],
+      aljazeera: [
+        "https://live-hls-web-aja.getaj.net/AJA/index.m3u8"
+      ]
     };
 
     let hls = null;
+    let activeChannelKey = 'projector';
+    let currentServerIndex = 0;
+
     const streamBox = document.getElementById('streamStageBox');
     const videoPlayer = document.getElementById('tvStreamVideo');
-    const iframePlayer = document.getElementById('tvStreamIframe');
     const projectorView = document.getElementById('holoProjectorView');
+    const serverBtn = document.getElementById('serverSwitchBtn');
 
     function toggleChannelsMenu(e) {
       e.stopPropagation();
@@ -823,7 +845,43 @@
       }
     });
 
+    function loadHlsStream(urlList, index) {
+      if (hls) {
+        hls.destroy();
+        hls = null;
+      }
+      const streamUrl = urlList[index % urlList.length];
+
+      if (Hls.isSupported()) {
+        hls = new Hls({ enableWorker: true, lowLatencyMode: true });
+        hls.loadSource(streamUrl);
+        hls.attachMedia(videoPlayer);
+        hls.on(Hls.Events.MANIFEST_PARSED, () => {
+          videoPlayer.play().catch(() => {});
+        });
+        hls.on(Hls.Events.ERROR, (event, data) => {
+          if (data.fatal && urlList.length > 1) {
+            currentServerIndex = (index + 1) % urlList.length;
+            loadHlsStream(urlList, currentServerIndex);
+          }
+        });
+      } else if (videoPlayer.canPlayType('application/vnd.apple.mpegurl')) {
+        videoPlayer.src = streamUrl;
+        videoPlayer.play().catch(() => {});
+      }
+    }
+
+    function switchBackupServer() {
+      const urls = CHANNELS_HLS[activeChannelKey];
+      if (!urls || urls.length === 0) return;
+      currentServerIndex = (currentServerIndex + 1) % urls.length;
+      loadHlsStream(urls, currentServerIndex);
+    }
+
     function selectChannel(key, label, itemEl) {
+      activeChannelKey = key;
+      currentServerIndex = 0;
+
       document.querySelectorAll('.ch-menu-item').forEach(i => i.classList.remove('selected'));
       if (itemEl) itemEl.classList.add('selected');
       document.getElementById('channelsDropdownMenu').classList.remove('open');
@@ -837,12 +895,12 @@
         hls = null;
       }
       videoPlayer.pause();
-      iframePlayer.src = '';
 
       if (key === 'projector') {
         holoBtn.classList.add('active');
         chBtn.classList.remove('active');
         streamBox.classList.remove('active');
+        serverBtn.classList.remove('visible');
         projectorView.classList.add('active');
         if (holoVideoEl && holoVideoEl.style.display !== 'none') {
           holoVideoEl.play().catch(() => {});
@@ -856,25 +914,15 @@
       projectorView.classList.remove('active');
       streamBox.classList.add('active');
 
-      const cfg = CHANNELS_CONFIG[key];
-      if (!cfg) return;
-
-      if (cfg.type === 'iframe') {
-        videoPlayer.style.display = 'none';
-        iframePlayer.style.display = 'block';
-        iframePlayer.src = cfg.url;
+      const urls = CHANNELS_HLS[key];
+      if (urls && urls.length > 1) {
+        serverBtn.classList.add('visible');
       } else {
-        iframePlayer.style.display = 'none';
-        videoPlayer.style.display = 'block';
-        if (Hls.isSupported()) {
-          hls = new Hls();
-          hls.loadSource(cfg.url);
-          hls.attachMedia(videoPlayer);
-          hls.on(Hls.Events.MANIFEST_PARSED, () => videoPlayer.play().catch(() => {}));
-        } else if (videoPlayer.canPlayType('application/vnd.apple.mpegurl')) {
-          videoPlayer.src = cfg.url;
-          videoPlayer.play().catch(() => {});
-        }
+        serverBtn.classList.remove('visible');
+      }
+
+      if (urls) {
+        loadHlsStream(urls, 0);
       }
     }
 
