@@ -11,10 +11,10 @@
   <style>
     :root {
       --void: #030407;
-      --hull: rgba(8, 12, 20, 0.82);
+      --hull: rgba(8, 12, 20, 0.84);
       --gold: #d4af37;
       --gold-bright: #ffe28a;
-      --gold-dim: rgba(212, 175, 55, 0.25);
+      --gold-dim: rgba(212, 175, 55, 0.28);
       --text: #f8fafc;
       --muted: #94a3b8;
     }
@@ -47,9 +47,9 @@
       inset: 0;
       z-index: 1;
       background:
-        radial-gradient(ellipse at 50% 50%, rgba(212, 175, 55, 0.08) 0%, transparent 65%),
-        linear-gradient(to right, rgba(212, 175, 55, 0.035) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(212, 175, 55, 0.035) 1px, transparent 1px);
+        radial-gradient(ellipse at 50% 50%, rgba(212, 175, 55, 0.09) 0%, transparent 65%),
+        linear-gradient(to right, rgba(212, 175, 55, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(212, 175, 55, 0.04) 1px, transparent 1px);
       background-size: 100% 100%, 52px 52px, 52px 52px;
       pointer-events: none;
     }
@@ -62,7 +62,7 @@
         to bottom,
         transparent 0px,
         transparent 3px,
-        rgba(0, 0, 0, 0.2) 4px
+        rgba(0, 0, 0, 0.18) 4px
       );
       pointer-events: none;
     }
@@ -159,6 +159,7 @@
       box-shadow: none;
     }
 
+    /* الشريط العلوي */
     .top-telemetry-deck {
       grid-column: 1 / -1;
       display: flex;
@@ -201,6 +202,7 @@
       color: var(--muted);
     }
 
+    /* قائمة القنوات المنسدلة */
     .channels-dropdown-wrap {
       position: relative;
       display: inline-block;
@@ -210,8 +212,8 @@
       position: absolute;
       top: calc(100% + 8px);
       right: 0;
-      min-width: 225px;
-      background: rgba(6, 9, 16, 0.97);
+      min-width: 230px;
+      background: rgba(6, 9, 16, 0.98);
       border: 1.5px solid var(--gold);
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.95), 0 0 24px rgba(212, 175, 55, 0.25);
       padding: 8px;
@@ -263,6 +265,7 @@
       flex-wrap: wrap;
     }
 
+    /* عمود الصلاة المدمج */
     .prayer-nav-pod {
       padding: 12px;
       display: flex;
@@ -338,6 +341,7 @@
       direction: ltr;
     }
 
+    /* شاشة العرض الهولوجرامية العملاقة */
     .main-viewport-hull {
       padding: 10px;
       display: flex;
@@ -352,7 +356,7 @@
       width: 100%;
       height: 100%;
       background: #020305;
-      border: 1px solid rgba(212, 175, 55, 0.32);
+      border: 1px solid rgba(212, 175, 55, 0.35);
       overflow: hidden;
       display: flex;
       justify-content: center;
@@ -364,11 +368,11 @@
       position: absolute;
       top: 14px;
       right: 18px;
-      z-index: 15;
-      background: rgba(5, 8, 14, 0.78);
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      padding: 4px 12px;
-      font-size: 11.5px;
+      z-index: 25;
+      background: rgba(5, 8, 14, 0.85);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      padding: 5px 14px;
+      font-size: 12px;
       font-weight: 800;
       color: var(--gold-bright);
       backdrop-filter: blur(6px);
@@ -378,13 +382,13 @@
 
     .hud-reticle-corner {
       position: absolute;
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
       border-color: var(--gold);
       border-style: solid;
-      z-index: 12;
+      z-index: 20;
       pointer-events: none;
-      opacity: 0.75;
+      opacity: 0.8;
     }
     .rc-tl { top: 10px; left: 10px; border-width: 2px 0 0 2px; }
     .rc-tr { top: 10px; right: 10px; border-width: 2px 2px 0 0; }
@@ -396,27 +400,42 @@
       left: 0;
       right: 0;
       height: 2px;
-      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.45), transparent);
-      z-index: 11;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.5), transparent);
+      z-index: 19;
       pointer-events: none;
       animation: sweepBeam 7s linear infinite;
     }
 
     @keyframes sweepBeam {
       0% { top: 0%; opacity: 0; }
-      10% { opacity: 0.6; }
-      90% { opacity: 0.6; }
+      10% { opacity: 0.65; }
+      90% { opacity: 0.65; }
       100% { top: 100%; opacity: 0; }
     }
 
-    #tvStreamPlayer {
+    /* حاوية البث المباشر للقنوات */
+    .stream-stage-box {
+      display: none;
       width: 100%;
       height: 100%;
+      position: relative;
+      z-index: 10;
+      background: #000;
+    }
+
+    .stream-stage-box.active {
+      display: block;
+    }
+
+    #tvStreamVideo, #tvStreamIframe {
+      width: 100%;
+      height: 100%;
+      border: none;
       object-fit: cover;
       background: #000;
     }
 
-    /* وضع بروجكتر الهولوجرام بالفيديوهات الثلاثة */
+    /* وضع بروجكتر الهولوجرام الافتراضي */
     .holo-projector-mode {
       display: none;
       flex-direction: column;
@@ -424,22 +443,56 @@
       justify-content: center;
       width: 100%;
       height: 100%;
-      background: radial-gradient(ellipse at 50% 85%, rgba(212, 175, 55, 0.16) 0%, #020305 72%);
+      background: radial-gradient(ellipse at 50% 85%, rgba(212, 175, 55, 0.18) 0%, #020305 72%);
       position: relative;
+      z-index: 10;
     }
 
     .holo-projector-mode.active {
       display: flex;
     }
 
+    /* حلقات المفاعل الهولوجرامي الدوّارة خلف الفيديو */
+    .holo-bg-rings {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .gyro-orbit-1 {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(212, 175, 55, 0.35);
+      animation: rotCW 26s linear infinite;
+    }
+
+    .gyro-orbit-2 {
+      position: absolute;
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 226, 138, 0.4);
+      border-left-color: transparent;
+      border-right-color: transparent;
+      animation: rotCCW 14s linear infinite;
+    }
+
     .holo-vid-container {
+      position: relative;
+      z-index: 3;
       width: 100%;
-      height: 86%;
+      height: 85%;
       display: flex;
       justify-content: center;
       align-items: center;
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 80%, transparent 100%);
-      mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 80%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 82%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 82%, transparent 100%);
     }
 
     #holoProjectorVideo {
@@ -451,7 +504,8 @@
 
     .projector-emitter-base {
       position: absolute;
-      bottom: 16px;
+      bottom: 18px;
+      z-index: 4;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -459,24 +513,25 @@
     }
 
     .emitter-lens {
-      width: 160px;
+      width: 170px;
       height: 14px;
       border-radius: 50%;
       background: radial-gradient(ellipse at center, #fff3c4 0%, #d4af37 50%, transparent 80%);
-      box-shadow: 0 0 35px rgba(212, 175, 55, 0.9);
+      box-shadow: 0 0 35px rgba(212, 175, 55, 0.95);
     }
 
     .emitter-ring {
       position: absolute;
       top: -8px;
-      width: 240px;
+      width: 250px;
       height: 30px;
       border-radius: 50%;
-      border: 1px dashed rgba(212, 175, 55, 0.45);
+      border: 1px dashed rgba(212, 175, 55, 0.5);
       animation: rotCW 14s linear infinite;
     }
 
     @keyframes rotCW { 100% { transform: rotate(360deg); } }
+    @keyframes rotCCW { 100% { transform: rotate(-360deg); } }
 
     .inscreen-drawer {
       position: fixed;
@@ -579,7 +634,10 @@
             📡 قنوات ▾
           </button>
           <div class="channels-dropdown-menu" id="channelsDropdownMenu">
-            <button class="ch-menu-item selected" onclick="selectChannel('quran', '🕋 القرآن الكريم (مكة)', this)">
+            <button class="ch-menu-item selected" onclick="selectChannel('projector', '⚛️ بروجكتر الهولوجرام', this)">
+              <span>⚛️ بروجكتر الهولوجرام</span><span>3D</span>
+            </button>
+            <button class="ch-menu-item" onclick="selectChannel('quran', '🕋 القرآن الكريم (مكة)', this)">
               <span>🕋 القرآن الكريم (مكة)</span><span>LIVE</span>
             </button>
             <button class="ch-menu-item" onclick="selectChannel('sunnah', '🕌 السنة النبوية', this)">
@@ -596,9 +654,6 @@
             </button>
             <button class="ch-menu-item" onclick="selectChannel('aljazeera', '🌐 قناة الجزيرة', this)">
               <span>🌐 قناة الجزيرة</span><span>LIVE</span>
-            </button>
-            <button class="ch-menu-item" onclick="selectChannel('projector', '⚛️ بروجكتر الهولوجرام', this)">
-              <span>⚛️ بروجكتر الهولوجرام</span><span>3D</span>
             </button>
           </div>
         </div>
@@ -640,24 +695,32 @@
     <!-- 3. شاشة العرض الهولوجرامية العملاقة -->
     <main class="sci-panel main-viewport-hull">
       <div class="holo-screen-canvas">
-        <div class="active-channel-hud-tag" id="activeChannelTag">🕋 القرآن الكريم (مكة) • LIVE</div>
+        <div class="active-channel-hud-tag" id="activeChannelTag">⚛️ بروجكتر الهولوجرام • ACTIVE</div>
         <div class="hud-reticle-corner rc-tl"></div>
         <div class="hud-reticle-corner rc-tr"></div>
         <div class="hud-reticle-corner rc-bl"></div>
         <div class="hud-reticle-corner rc-br"></div>
         <div class="laser-sweep"></div>
 
-        <video id="tvStreamPlayer" controls autoplay playsinline></video>
-
-        <!-- وضع بروجكتر الهولوجرام بالفيديوهات الثلاثة -->
-        <div class="holo-projector-mode" id="holoProjectorView">
+        <!-- 1) وضع بروجكتر الهولوجرام الافتراضي -->
+        <div class="holo-projector-mode active" id="holoProjectorView">
+          <div class="holo-bg-rings">
+            <div class="gyro-orbit-1"></div>
+            <div class="gyro-orbit-2"></div>
+          </div>
           <div class="holo-vid-container">
-            <video id="holoProjectorVideo" muted playsinline preload="auto"></video>
+            <video id="holoProjectorVideo" autoplay muted playsinline preload="auto"></video>
           </div>
           <div class="projector-emitter-base">
             <div class="emitter-ring"></div>
             <div class="emitter-lens"></div>
           </div>
+        </div>
+
+        <!-- 2) وضع البث المباشر للقنوات -->
+        <div class="stream-stage-box" id="streamStageBox">
+          <video id="tvStreamVideo" controls autoplay playsinline style="display:none;"></video>
+          <iframe id="tvStreamIframe" allow="autoplay; encrypted-media; fullscreen" allowfullscreen style="display:none;"></iframe>
         </div>
       </div>
     </main>
@@ -744,7 +807,7 @@
     setInterval(updateChrono, 1000);
     updateChrono();
 
-    /* 4. قائمة تشغيل البروجكتر الثلاثية بالتتابع التلقائي */
+    /* 4. بروجكتر الهولوجرام الثلاثي (يعمل فوراً عند فتح الشاشة) */
     const HOLO_PLAYLIST = [
       "logo-reveal.mp4",
       "video_1.mp4.mp4",
@@ -753,18 +816,10 @@
     let currentHoloVid = 0;
     const holoVideoEl = document.getElementById('holoProjectorVideo');
 
-    HOLO_PLAYLIST.forEach((src, i) => {
-      if (i > 0) {
-        const link = document.createElement('link');
-        link.rel = 'preload';
-        link.as = 'video';
-        link.href = src;
-        document.head.appendChild(link);
-      }
-    });
-
     if (holoVideoEl) {
       holoVideoEl.src = HOLO_PLAYLIST[0];
+      holoVideoEl.play().catch(() => {});
+
       holoVideoEl.addEventListener('ended', () => {
         currentHoloVid = (currentHoloVid + 1) % HOLO_PLAYLIST.length;
         holoVideoEl.style.opacity = '0.25';
@@ -774,20 +829,45 @@
           holoVideoEl.style.opacity = '1';
         }, 180);
       });
+
+      // في حال عدم وجود ملفات الفيديو محلياً، تبقى حلقات الهولوجرام الدوّارة تعمل بسلاسة
+      holoVideoEl.addEventListener('error', () => {
+        holoVideoEl.style.display = 'none';
+      });
     }
 
-    /* 5. قائمة القنوات المنسدلة وبث القنوات المباشر */
-    const STREAM_SOURCES = {
-      quran: "https://win.holol.com/live/quran/playlist.m3u8",
-      sunnah: "https://win.holol.com/live/sunnah/playlist.m3u8",
-      ekhbariya: "https://shls-live-enc.edgenextcdn.net/out/v1/2821c34c912d425293877b4059a5d32c/index.m3u8",
-      alarabiya: "https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8",
-      alhadath: "https://av.alarabiya.net/alarabiapublish/alhadath.smil/playlist.m3u8",
-      aljazeera: "https://live-hls-web-aja.getaj.net/AJA/index.m3u8"
+    /* 5. مشغّل القنوات المدمج (يدعم التضمين المباشر و HLS) */
+    const CHANNELS_CONFIG = {
+      quran: {
+        type: 'iframe',
+        url: 'https://www.youtube-nocookie.com/embed/live_stream?channel=UCos52azQgu2Gw6sj-6IxoBg&autoplay=1'
+      },
+      sunnah: {
+        type: 'iframe',
+        url: 'https://www.youtube-nocookie.com/embed/live_stream?channel=UC2D2B4C2zX0-n6Y3M5G7z2w&autoplay=1'
+      },
+      ekhbariya: {
+        type: 'hls',
+        url: 'https://shls-live-enc.edgenextcdn.net/out/v1/2821c34c912d425293877b4059a5d32c/index.m3u8'
+      },
+      alarabiya: {
+        type: 'hls',
+        url: 'https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8'
+      },
+      alhadath: {
+        type: 'hls',
+        url: 'https://av.alarabiya.net/alarabiapublish/alhadath.smil/playlist.m3u8'
+      },
+      aljazeera: {
+        type: 'hls',
+        url: 'https://live-hls-web-aja.getaj.net/AJA/index.m3u8'
+      }
     };
 
     let hls = null;
-    const videoPlayer = document.getElementById('tvStreamPlayer');
+    const streamBox = document.getElementById('streamStageBox');
+    const videoPlayer = document.getElementById('tvStreamVideo');
+    const iframePlayer = document.getElementById('tvStreamIframe');
     const projectorView = document.getElementById('holoProjectorView');
 
     function toggleChannelsMenu(e) {
@@ -805,40 +885,49 @@
       document.querySelectorAll('.ch-menu-item').forEach(i => i.classList.remove('selected'));
       if (itemEl) itemEl.classList.add('selected');
       document.getElementById('channelsDropdownMenu').classList.remove('open');
-      document.getElementById('activeChannelTag').innerText = label + (key === 'projector' ? '' : ' • LIVE');
+      document.getElementById('activeChannelTag').innerText = label + (key === 'projector' ? ' • ACTIVE' : ' • LIVE');
 
       if (hls) {
         hls.destroy();
         hls = null;
       }
+      videoPlayer.pause();
+      iframePlayer.src = '';
 
       if (key === 'projector') {
-        videoPlayer.pause();
-        videoPlayer.style.display = 'none';
+        streamBox.classList.remove('active');
         projectorView.classList.add('active');
-        if (holoVideoEl) holoVideoEl.play().catch(() => {});
+        if (holoVideoEl && holoVideoEl.style.display !== 'none') {
+          holoVideoEl.play().catch(() => {});
+        }
         return;
       }
 
       if (holoVideoEl) holoVideoEl.pause();
       projectorView.classList.remove('active');
-      videoPlayer.style.display = 'block';
-      const url = STREAM_SOURCES[key];
+      streamBox.classList.add('active');
 
-      if (Hls.isSupported()) {
-        hls = new Hls();
-        hls.loadSource(url);
-        hls.attachMedia(videoPlayer);
-        hls.on(Hls.Events.MANIFEST_PARSED, () => videoPlayer.play().catch(() => {}));
-      } else if (videoPlayer.canPlayType('application/vnd.apple.mpegurl')) {
-        videoPlayer.src = url;
-        videoPlayer.play().catch(() => {});
+      const cfg = CHANNELS_CONFIG[key];
+      if (!cfg) return;
+
+      if (cfg.type === 'iframe') {
+        videoPlayer.style.display = 'none';
+        iframePlayer.style.display = 'block';
+        iframePlayer.src = cfg.url;
+      } else {
+        iframePlayer.style.display = 'none';
+        videoPlayer.style.display = 'block';
+        if (Hls.isSupported()) {
+          hls = new Hls();
+          hls.loadSource(cfg.url);
+          hls.attachMedia(videoPlayer);
+          hls.on(Hls.Events.MANIFEST_PARSED, () => videoPlayer.play().catch(() => {}));
+        } else if (videoPlayer.canPlayType('application/vnd.apple.mpegurl')) {
+          videoPlayer.src = cfg.url;
+          videoPlayer.play().catch(() => {});
+        }
       }
     }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      selectChannel('quran', '🕋 القرآن الكريم (مكة)', document.querySelector('.ch-menu-item'));
-    });
 
     /* 6. مواقيت الصلاة والأذان */
     let prayerData = null;
