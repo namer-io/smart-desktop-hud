@@ -11,10 +11,10 @@
   <style>
     :root {
       --void: #030407;
-      --hull: rgba(8, 12, 20, 0.84);
+      --hull: rgba(8, 12, 20, 0.86);
       --gold: #d4af37;
       --gold-bright: #ffe28a;
-      --gold-dim: rgba(212, 175, 55, 0.28);
+      --gold-dim: rgba(212, 175, 55, 0.3);
       --text: #f8fafc;
       --muted: #94a3b8;
     }
@@ -62,7 +62,7 @@
         to bottom,
         transparent 0px,
         transparent 3px,
-        rgba(0, 0, 0, 0.18) 4px
+        rgba(0, 0, 0, 0.16) 4px
       );
       pointer-events: none;
     }
@@ -72,11 +72,11 @@
       z-index: 5;
       width: 100%;
       height: 100dvh;
-      padding: 12px 14px;
+      padding: 10px 12px;
       display: grid;
-      grid-template-columns: 225px 1fr;
-      grid-template-rows: 62px 1fr;
-      gap: 12px;
+      grid-template-columns: 215px 1fr;
+      grid-template-rows: 60px 1fr;
+      gap: 10px;
     }
 
     .sci-panel {
@@ -87,26 +87,15 @@
       box-shadow:
         inset 0 0 22px rgba(212, 175, 55, 0.06),
         0 10px 30px rgba(0, 0, 0, 0.85);
-      clip-path: polygon(
-        12px 0, calc(100% - 12px) 0,
-        100% 12px, 100% calc(100% - 12px),
-        calc(100% - 12px) 100%, 12px 100%,
-        0 calc(100% - 12px), 0 12px
-      );
     }
 
-    .sci-panel::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border: 1px solid rgba(212, 175, 55, 0.35);
+    .sci-panel-clipped {
       clip-path: polygon(
         12px 0, calc(100% - 12px) 0,
         100% 12px, 100% calc(100% - 12px),
         calc(100% - 12px) 100%, 12px 100%,
         0 calc(100% - 12px), 0 12px
       );
-      pointer-events: none;
     }
 
     .space-key {
@@ -159,7 +148,7 @@
       box-shadow: none;
     }
 
-    /* الشريط العلوي */
+    /* الشريط العلوي: بدون clip-path حتى لا يقص القائمة المنسدلة */
     .top-telemetry-deck {
       grid-column: 1 / -1;
       display: flex;
@@ -167,8 +156,8 @@
       align-items: center;
       padding: 0 16px;
       gap: 10px;
-      overflow: visible;
-      z-index: 40;
+      border-radius: 10px;
+      z-index: 200;
     }
 
     .chrono-group {
@@ -179,7 +168,7 @@
 
     .chrono-digits {
       font-family: 'Orbitron', sans-serif;
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 900;
       color: var(--gold-bright);
       text-shadow: 0 0 16px rgba(212, 175, 55, 0.5);
@@ -202,25 +191,27 @@
       color: var(--muted);
     }
 
-    /* قائمة القنوات المنسدلة */
+    /* قائمة القنوات المنسدلة (تظهر الآن بوضوح فوق جميع العناصر) */
     .channels-dropdown-wrap {
       position: relative;
       display: inline-block;
+      z-index: 250;
     }
 
     .channels-dropdown-menu {
-      position: absolute;
-      top: calc(100% + 8px);
-      right: 0;
-      min-width: 230px;
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 260px;
       background: rgba(6, 9, 16, 0.98);
-      border: 1.5px solid var(--gold);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.95), 0 0 24px rgba(212, 175, 55, 0.25);
-      padding: 8px;
+      border: 1.5px solid var(--gold-bright);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.98), 0 0 30px rgba(212, 175, 55, 0.35);
+      padding: 10px;
       display: none;
       flex-direction: column;
       gap: 6px;
-      z-index: 150;
+      z-index: 9999;
       clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
     }
 
@@ -233,12 +224,12 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 12px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(212, 175, 55, 0.18);
+      padding: 9px 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(212, 175, 55, 0.22);
       color: #f1f5f9;
       font-family: 'Cairo', sans-serif;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       text-align: right;
@@ -246,13 +237,13 @@
     }
 
     .ch-menu-item:hover {
-      background: rgba(212, 175, 55, 0.18);
+      background: rgba(212, 175, 55, 0.22);
       border-color: var(--gold);
       color: var(--gold-bright);
     }
 
     .ch-menu-item.selected {
-      background: linear-gradient(135deg, rgba(255, 226, 138, 0.22), rgba(212, 175, 55, 0.12));
+      background: linear-gradient(135deg, rgba(255, 226, 138, 0.28), rgba(212, 175, 55, 0.14));
       border-color: var(--gold-bright);
       color: var(--gold-bright);
       font-weight: 800;
@@ -341,9 +332,9 @@
       direction: ltr;
     }
 
-    /* شاشة العرض الهولوجرامية العملاقة */
+    /* شاشة العرض الهولوجرامية العملاقة تملأ المساحة بالكامل */
     .main-viewport-hull {
-      padding: 10px;
+      padding: 6px;
       display: flex;
       flex-direction: column;
       position: relative;
@@ -361,18 +352,18 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
+      clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
     }
 
     .active-channel-hud-tag {
       position: absolute;
-      top: 14px;
-      right: 18px;
+      top: 12px;
+      right: 16px;
       z-index: 25;
       background: rgba(5, 8, 14, 0.85);
       border: 1px solid rgba(212, 175, 55, 0.5);
-      padding: 5px 14px;
-      font-size: 12px;
+      padding: 4px 12px;
+      font-size: 11.5px;
       font-weight: 800;
       color: var(--gold-bright);
       backdrop-filter: blur(6px);
@@ -382,18 +373,18 @@
 
     .hud-reticle-corner {
       position: absolute;
-      width: 26px;
-      height: 26px;
+      width: 24px;
+      height: 24px;
       border-color: var(--gold);
       border-style: solid;
       z-index: 20;
       pointer-events: none;
       opacity: 0.8;
     }
-    .rc-tl { top: 10px; left: 10px; border-width: 2px 0 0 2px; }
-    .rc-tr { top: 10px; right: 10px; border-width: 2px 2px 0 0; }
-    .rc-bl { bottom: 10px; left: 10px; border-width: 0 0 2px 2px; }
-    .rc-br { bottom: 10px; right: 10px; border-width: 0 2px 2px 0; }
+    .rc-tl { top: 8px; left: 8px; border-width: 2px 0 0 2px; }
+    .rc-tr { top: 8px; right: 8px; border-width: 2px 2px 0 0; }
+    .rc-bl { bottom: 8px; left: 8px; border-width: 0 0 2px 2px; }
+    .rc-br { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; }
 
     .laser-sweep {
       position: absolute;
@@ -401,6 +392,7 @@
       right: 0;
       height: 2px;
       background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.5), transparent);
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.45);
       z-index: 19;
       pointer-events: none;
       animation: sweepBeam 7s linear infinite;
@@ -413,7 +405,6 @@
       100% { top: 100%; opacity: 0; }
     }
 
-    /* حاوية البث المباشر للقنوات */
     .stream-stage-box {
       display: none;
       width: 100%;
@@ -435,7 +426,7 @@
       background: #000;
     }
 
-    /* وضع بروجكتر الهولوجرام الافتراضي */
+    /* وضع بروجكتر الهولوجرام يملأ كامل المساحة */
     .holo-projector-mode {
       display: none;
       flex-direction: column;
@@ -452,7 +443,6 @@
       display: flex;
     }
 
-    /* حلقات المفاعل الهولوجرامي الدوّارة خلف الفيديو */
     .holo-bg-rings {
       position: absolute;
       inset: 0;
@@ -465,8 +455,8 @@
 
     .gyro-orbit-1 {
       position: absolute;
-      width: 340px;
-      height: 340px;
+      width: 360px;
+      height: 360px;
       border-radius: 50%;
       border: 1.5px dashed rgba(212, 175, 55, 0.35);
       animation: rotCW 26s linear infinite;
@@ -474,8 +464,8 @@
 
     .gyro-orbit-2 {
       position: absolute;
-      width: 250px;
-      height: 250px;
+      width: 260px;
+      height: 260px;
       border-radius: 50%;
       border: 2px solid rgba(255, 226, 138, 0.4);
       border-left-color: transparent;
@@ -487,24 +477,24 @@
       position: relative;
       z-index: 3;
       width: 100%;
-      height: 85%;
+      height: 100%;
       display: flex;
       justify-content: center;
       align-items: center;
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 82%, transparent 100%);
-      mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 82%, transparent 100%);
     }
 
+    /* ملء كامل شاشة العرض الهولوجرامية بدون حواف جانبية */
     #holoProjectorVideo {
+      width: 100%;
       height: 100%;
-      max-width: 100%;
-      object-fit: contain;
+      object-fit: cover;
+      object-position: center 22%;
       transition: opacity 0.25s ease;
     }
 
     .projector-emitter-base {
       position: absolute;
-      bottom: 18px;
+      bottom: 14px;
       z-index: 4;
       display: flex;
       flex-direction: column;
@@ -513,7 +503,7 @@
     }
 
     .emitter-lens {
-      width: 170px;
+      width: 180px;
       height: 14px;
       border-radius: 50%;
       background: radial-gradient(ellipse at center, #fff3c4 0%, #d4af37 50%, transparent 80%);
@@ -523,7 +513,7 @@
     .emitter-ring {
       position: absolute;
       top: -8px;
-      width: 250px;
+      width: 260px;
       height: 30px;
       border-radius: 50%;
       border: 1px dashed rgba(212, 175, 55, 0.5);
@@ -535,12 +525,12 @@
 
     .inscreen-drawer {
       position: fixed;
-      top: 84px;
-      left: 26px;
-      width: 360px;
-      max-height: calc(100dvh - 105px);
-      z-index: 80;
-      background: rgba(6, 9, 16, 0.96);
+      top: 76px;
+      left: 20px;
+      width: 350px;
+      max-height: calc(100dvh - 95px);
+      z-index: 300;
+      background: rgba(6, 9, 16, 0.97);
       border: 1.5px solid var(--gold);
       box-shadow: 0 0 50px rgba(0, 0, 0, 0.95), 0 0 30px rgba(212, 175, 55, 0.25);
       display: none;
@@ -568,10 +558,10 @@
 
     .adhan-holo-alert {
       position: fixed;
-      top: 18px;
+      top: 16px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 200;
+      z-index: 500;
       background: rgba(10, 12, 18, 0.96);
       border: 1.5px solid var(--gold-bright);
       padding: 10px 22px;
@@ -584,22 +574,6 @@
 
     .adhan-holo-alert.show {
       display: flex;
-    }
-
-    @media (max-width: 900px) {
-      .cockpit-frame {
-        grid-template-columns: 1fr;
-        grid-template-rows: auto auto 1fr;
-        overflow-y: auto;
-      }
-      .top-telemetry-deck {
-        padding: 8px 12px;
-        flex-wrap: wrap;
-      }
-      .prayer-matrix {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-      }
     }
   </style>
 </head>
@@ -617,6 +591,28 @@
 
   <audio id="adhanAudio" preload="auto" src="https://www.islamcan.com/audio/adhan/azan1.mp3"></audio>
 
+  <!-- قائمة القنوات المنسدلة خارج الشريط لضمان عدم قصّها أبداً -->
+  <div class="channels-dropdown-menu" id="channelsDropdownMenu">
+    <button class="ch-menu-item" onclick="selectChannel('quran', '🕋 القرآن الكريم (مكة)', this)">
+      <span>🕋 القرآن الكريم (مكة)</span><span>LIVE</span>
+    </button>
+    <button class="ch-menu-item" onclick="selectChannel('sunnah', '🕌 السنة النبوية', this)">
+      <span>🕌 السنة النبوية</span><span>LIVE</span>
+    </button>
+    <button class="ch-menu-item" onclick="selectChannel('ekhbariya', '🇸🇦 قناة الإخبارية', this)">
+      <span>🇸🇦 قناة الإخبارية</span><span>LIVE</span>
+    </button>
+    <button class="ch-menu-item" onclick="selectChannel('alarabiya', '📺 قناة العربية', this)">
+      <span>📺 قناة العربية</span><span>LIVE</span>
+    </button>
+    <button class="ch-menu-item" onclick="selectChannel('alhadath', '⚡ قناة الحدث', this)">
+      <span>⚡ قناة الحدث</span><span>LIVE</span>
+    </button>
+    <button class="ch-menu-item" onclick="selectChannel('aljazeera', '🌐 قناة الجزيرة', this)">
+      <span>🌐 قناة الجزيرة</span><span>LIVE</span>
+    </button>
+  </div>
+
   <div class="cockpit-frame">
     <!-- 1. الشريط العلوي الموحّد -->
     <header class="sci-panel top-telemetry-deck">
@@ -629,34 +625,15 @@
       </div>
 
       <div class="deck-tools-bar">
-        <div class="channels-dropdown-wrap" id="channelsDropdownWrap">
-          <button class="space-key active" id="channelsDropdownBtn" onclick="toggleChannelsMenu(event)">
-            📡 قنوات ▾
-          </button>
-          <div class="channels-dropdown-menu" id="channelsDropdownMenu">
-            <button class="ch-menu-item selected" onclick="selectChannel('projector', '⚛️ بروجكتر الهولوجرام', this)">
-              <span>⚛️ بروجكتر الهولوجرام</span><span>3D</span>
-            </button>
-            <button class="ch-menu-item" onclick="selectChannel('quran', '🕋 القرآن الكريم (مكة)', this)">
-              <span>🕋 القرآن الكريم (مكة)</span><span>LIVE</span>
-            </button>
-            <button class="ch-menu-item" onclick="selectChannel('sunnah', '🕌 السنة النبوية', this)">
-              <span>🕌 السنة النبوية</span><span>LIVE</span>
-            </button>
-            <button class="ch-menu-item" onclick="selectChannel('ekhbariya', '🇸🇦 قناة الإخبارية', this)">
-              <span>🇸🇦 قناة الإخبارية</span><span>LIVE</span>
-            </button>
-            <button class="ch-menu-item" onclick="selectChannel('alarabiya', '📺 قناة العربية', this)">
-              <span>📺 قناة العربية</span><span>LIVE</span>
-            </button>
-            <button class="ch-menu-item" onclick="selectChannel('alhadath', '⚡ قناة الحدث', this)">
-              <span>⚡ قناة الحدث</span><span>LIVE</span>
-            </button>
-            <button class="ch-menu-item" onclick="selectChannel('aljazeera', '🌐 قناة الجزيرة', this)">
-              <span>🌐 قناة الجزيرة</span><span>LIVE</span>
-            </button>
-          </div>
-        </div>
+        <!-- زر مستقل لشاشة الهولوجرام -->
+        <button class="space-key active" id="holoModeBtn" onclick="selectChannel('projector', '⚛️ شاشة الهولوجرام', null)">
+          ⚛️ الهولوجرام
+        </button>
+
+        <!-- زر القنوات المنسدل -->
+        <button class="space-key" id="channelsDropdownBtn" onclick="toggleChannelsMenu(event)">
+          📡 القنوات ▾
+        </button>
 
         <button class="space-key" onclick="openDrawer('notes')">📝 المهام</button>
         <button class="space-key" onclick="openDrawer('calc')">🧮 الحاسبة</button>
@@ -668,7 +645,7 @@
     </header>
 
     <!-- 2. عمود الصلاة المدمج -->
-    <aside class="sci-panel prayer-nav-pod">
+    <aside class="sci-panel sci-panel-clipped prayer-nav-pod">
       <div class="pod-header">
         <span>◈ منارة الصلاة</span>
         <span style="font-family:'Orbitron',sans-serif;font-size:9px;">RIYADH</span>
@@ -693,16 +670,16 @@
     </aside>
 
     <!-- 3. شاشة العرض الهولوجرامية العملاقة -->
-    <main class="sci-panel main-viewport-hull">
+    <main class="sci-panel sci-panel-clipped main-viewport-hull">
       <div class="holo-screen-canvas">
-        <div class="active-channel-hud-tag" id="activeChannelTag">⚛️ بروجكتر الهولوجرام • ACTIVE</div>
+        <div class="active-channel-hud-tag" id="activeChannelTag">⚛️ شاشة الهولوجرام • ACTIVE</div>
         <div class="hud-reticle-corner rc-tl"></div>
         <div class="hud-reticle-corner rc-tr"></div>
         <div class="hud-reticle-corner rc-bl"></div>
         <div class="hud-reticle-corner rc-br"></div>
         <div class="laser-sweep"></div>
 
-        <!-- 1) وضع بروجكتر الهولوجرام الافتراضي -->
+        <!-- 1) وضع بروجكتر الهولوجرام الافتراضي (يملأ كامل الشاشة) -->
         <div class="holo-projector-mode active" id="holoProjectorView">
           <div class="holo-bg-rings">
             <div class="gyro-orbit-1"></div>
@@ -807,7 +784,7 @@
     setInterval(updateChrono, 1000);
     updateChrono();
 
-    /* 4. بروجكتر الهولوجرام الثلاثي (يعمل فوراً عند فتح الشاشة) */
+    /* 4. بروجكتر الهولوجرام الثلاثي */
     const HOLO_PLAYLIST = [
       "logo-reveal.mp4",
       "video_1.mp4.mp4",
@@ -830,21 +807,20 @@
         }, 180);
       });
 
-      // في حال عدم وجود ملفات الفيديو محلياً، تبقى حلقات الهولوجرام الدوّارة تعمل بسلاسة
       holoVideoEl.addEventListener('error', () => {
         holoVideoEl.style.display = 'none';
       });
     }
 
-    /* 5. مشغّل القنوات المدمج (يدعم التضمين المباشر و HLS) */
+    /* 5. مشغّل القنوات المدمج والقائمة المنسدلة */
     const CHANNELS_CONFIG = {
       quran: {
         type: 'iframe',
-        url: 'https://www.youtube-nocookie.com/embed/live_stream?channel=UCos52azQgu2Gw6sj-6IxoBg&autoplay=1'
+        url: 'https://www.youtube.com/embed/live_stream?channel=UCos52azQgu2Gw6sj-6IxoBg&autoplay=1'
       },
       sunnah: {
         type: 'iframe',
-        url: 'https://www.youtube-nocookie.com/embed/live_stream?channel=UC2D2B4C2zX0-n6Y3M5G7z2w&autoplay=1'
+        url: 'https://www.youtube.com/embed/live_stream?channel=UC2D2B4C2zX0-n6Y3M5G7z2w&autoplay=1'
       },
       ekhbariya: {
         type: 'hls',
@@ -872,11 +848,17 @@
 
     function toggleChannelsMenu(e) {
       e.stopPropagation();
-      document.getElementById('channelsDropdownMenu').classList.toggle('open');
+      const menu = document.getElementById('channelsDropdownMenu');
+      const btn = document.getElementById('channelsDropdownBtn');
+      const rect = btn.getBoundingClientRect();
+      menu.style.top = (rect.bottom + 8) + 'px';
+      menu.style.left = Math.max(12, rect.left) + 'px';
+      menu.style.transform = 'none';
+      menu.classList.toggle('open');
     }
 
     document.addEventListener('click', (e) => {
-      if (!e.target.closest('#channelsDropdownWrap')) {
+      if (!e.target.closest('#channelsDropdownMenu') && !e.target.closest('#channelsDropdownBtn')) {
         document.getElementById('channelsDropdownMenu').classList.remove('open');
       }
     });
@@ -887,6 +869,9 @@
       document.getElementById('channelsDropdownMenu').classList.remove('open');
       document.getElementById('activeChannelTag').innerText = label + (key === 'projector' ? ' • ACTIVE' : ' • LIVE');
 
+      const holoBtn = document.getElementById('holoModeBtn');
+      const chBtn = document.getElementById('channelsDropdownBtn');
+
       if (hls) {
         hls.destroy();
         hls = null;
@@ -895,6 +880,8 @@
       iframePlayer.src = '';
 
       if (key === 'projector') {
+        holoBtn.classList.add('active');
+        chBtn.classList.remove('active');
         streamBox.classList.remove('active');
         projectorView.classList.add('active');
         if (holoVideoEl && holoVideoEl.style.display !== 'none') {
@@ -903,6 +890,8 @@
         return;
       }
 
+      holoBtn.classList.remove('active');
+      chBtn.classList.add('active');
       if (holoVideoEl) holoVideoEl.pause();
       projectorView.classList.remove('active');
       streamBox.classList.add('active');
