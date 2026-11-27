@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Desktop HUD | شاشة سطح المكتب الذكية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-void: #050505;
+      --panel-bg: rgba(12, 12, 15, 0.76);
+      --gold-primary: #d4af37;
+      --gold-light: #f3d98b;
+      --gold-border: rgba(212, 175, 55, 0.28);
+      --text-main: #ffffff;
+      --text-muted: #a1a1aa;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: 'Cairo', sans-serif;
+      overflow: hidden;
+    }
+
+    .ambient-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.08) 0%, transparent 65%),
+        linear-gradient(to right, rgba(212, 175, 55, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(212, 175, 55, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 48px 48px, 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .desktop-hud-layout {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: 330px 1fr 350px;
+      grid-template-rows: 74px 1fr;
+      gap: 16px;
+      padding: 16px 22px;
+    }
+
+    /* الشريط العلوي */
+    .top-clock-header {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--panel-bg);
+      border: 1px solid var(--gold-border);
+      border-radius: 18px;
+      padding: 0 22px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .system-stamp {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .status-led {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold-primary);
+      box-shadow: 0 0 12px var(--gold-primary);
+      animation: pulseLed 2s infinite;
+    }
+
+    @keyframes pulseLed {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.25); }
+    }
+
+    .system-stamp h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--gold-light);
+      letter-spacing: 1px;
+    }
+
+    .system-stamp span {
+      font-size: 12px;
+      color: var(--text-muted);
+      border-right: 1px solid var(--gold-border);
+      padding-right: 12px;
+    }
+
+    .live-clock-box {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .digital-time {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--gold-light);
+      text-shadow: 0 0 18px rgba(212, 175, 55, 0.4);
+      direction: ltr;
+    }
+
+    .date-stack {
+      text-align: right;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .date-stack .hijri {
+      color: var(--gold-primary);
+      font-weight: 800;
+    }
+
+    .date-stack .gregorian {
+      color: var(--text-muted);
+    }
+
+    /* الأعمدة الجانبية */
+    .hud-column {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .hud-card {
+      background: var(--panel-bg);
+      border: 1px solid var(--gold-border);
+      border-radius: 20px;
+      padding: 16px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.16);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mini-badge {
+      font-size: 11px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: var(--gold-light);
+      cursor: pointer;
+    }
+
+    /* مواقيت الصلاة */
+    .next-prayer-banner {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.18), rgba(15, 15, 18, 0.9));
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .next-prayer-banner .label {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .next-prayer-banner .name {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--gold-light);
+    }
+
+    .next-prayer-banner .countdown {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      direction: ltr;
+    }
+
+    .prayer-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .prayer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.02);
+      font-size: 13px;
+    }
+
+    .prayer-time-val {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12.5px;
+      direction: ltr;
+    }
+
+    .outline-btn {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--gold-border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--gold-light);
+      font-family: 'Cairo', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    /* مفكرة المهام اليومية */
+    .todo-input-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .todo-input-row input {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--gold-border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 12px;
+      outline: none;
+      user-select: text;
+    }
+
+    .gold-btn {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(135deg, #f3d98b, #d4af37);
+      color: #050505;
+      font-family: 'Cairo', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .todo-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .todo-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(212, 175, 55, 0.14);
+      font-size: 12px;
+    }
+
+    .todo-item.done span {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    /* عمود المنتصف: نواة الهولوجرام الفضائية المستقلة */
+    .center-projector-stage {
+      position: relative;
+      height: 100%;
+      border-radius: 24px;
+      background: radial-gradient(ellipse at 50% 85%, rgba(212, 175, 55, 0.14) 0%, rgba(5, 5, 5, 0.4) 70%);
+      border: 1px solid rgba(212, 175, 55, 0.16);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .holo-core-assembly {
+      position: relative;
+      width: 260px;
+      height: 260px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 50px;
+    }
+
+    .gyro-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1.5px solid rgba(212, 175, 55, 0.45);
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.15);
+    }
+
+    .gyro-ring.r1 {
+      width: 250px;
+      height: 250px;
+      border-style: dashed;
+      animation: spinCW 24s linear infinite;
+    }
+
+    .gyro-ring.r2 {
+      width: 205px;
+      height: 205px;
+      border-color: rgba(243, 217, 139, 0.6);
+      animation: spinCCW 16s linear infinite;
+    }
+
+    .gyro-ring.r3 {
+      width: 160px;
+      height: 160px;
+      border-style: dotted;
+      border-width: 2px;
+      animation: spinCW 10s linear infinite;
+    }
+
+    .holo-center-sphere {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff3c4 0%, #d4af37 45%, #3d2e08 90%);
+      box-shadow: 0 0 45px rgba(212, 175, 55, 0.65), inset 0 0 20px rgba(255, 255, 255, 0.4);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      animation: floatCore 4s ease-in-out infinite;
+    }
+
+    .holo-center-sphere .sys-code {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px;
+      font-weight: 900;
+      color: #050505;
+    }
+
+    .holo-center-sphere .sys-sub {
+      font-size: 10px;
+      font-weight: 800;
+      color: #1c1504;
+    }
+
+    @keyframes spinCW { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    @keyframes spinCCW { 0% { transform: rotate(360deg); } 100% { transform: rotate(0deg); } }
+    @keyframes floatCore { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+    .projector-beam-cone {
+      position: absolute;
+      bottom: 30px;
+      width: 260px;
+      height: 220px;
+      background: linear-gradient(to top, rgba(212, 175, 55, 0.25) 0%, transparent 100%);
+      clip-path: polygon(10% 0%, 90% 0%, 72% 100%, 28% 100%);
+      pointer-events: none;
+    }
+
+    .projector-emitter-base {
+      position: absolute;
+      bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .emitter-lens {
+      width: 150px;
+      height: 16px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, #fff3c4 0%, #d4af37 50%, transparent 80%);
+      box-shadow: 0 0 35px rgba(212, 175, 55, 0.9);
+    }
+
+    .emitter-ring {
+      position: absolute;
+      top: -8px;
+      width: 230px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px dashed rgba(212, 175, 55, 0.45);
+      animation: spinCW 14s linear infinite;
+    }
+
+    /* القنوات المباشرة */
+    .channels-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .ch-btn {
+      padding: 7px 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      background: rgba(255, 255, 255, 0.03);
+      color: #e4e4e7;
+      font-family: 'Cairo', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .ch-btn.active {
+      background: rgba(212, 175, 55, 0.22);
+      border-color: var(--gold-primary);
+      color: var(--gold-light);
+    }
+
+    .live-player-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      background: #000;
+    }
+
+    .live-player-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* الاختصارات السريعة */
+    .shortcuts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      overflow-y: auto;
+    }
+
+    .shortcut-tile {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      transition: all 0.2s;
+    }
+
+    .shortcut-tile:hover {
+      background: rgba(212, 175, 55, 0.16);
+      border-color: var(--gold-primary);
+      transform: translateY(-1px);
+    }
+
+    .adhan-alert-banner {
+      position: fixed;
+      top: 90px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 999;
+      background: rgba(10, 10, 12, 0.95);
+      border: 1.5px solid var(--gold-primary);
+      box-shadow: 0 0 40px rgba(212, 175, 55, 0.5);
+      padding: 14px 26px;
+      border-radius: 999px;
+      display: none;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .adhan-alert-banner.show {
+      display: flex;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient-grid"></div>
+
+  <!-- تنبيه دخول وقت الأذان -->
+  <div class="adhan-alert-banner" id="adhanAlert">
+    <span style="font-size:20px;">🕌</span>
+    <span id="adhanAlertText" style="font-weight:800;color:var(--gold-light);">حان الآن موعد أذان الصلاة حسب توقيت الرياض</span>
+    <button class="mini-badge" onclick="stopAdhanAudio()">إيقاف الصوت</button>
+  </div>
+
+  <!-- صوت الأذان -->
+  <audio id="adhanAudio" preload="auto" src="https://www.islamcan.com/audio/adhan/azan1.mp3"></audio>
+
+  <div class="desktop-hud-layout">
+    <!-- الشريط العلوي -->
+    <header class="top-clock-header">
+      <div class="system-stamp">
+        <div class="status-led"></div>
+        <h1>SMART DESKTOP HUD</h1>
+        <span>الرياض • المملكة العربية السعودية</span>
+      </div>
+
+      <div class="live-clock-box">
+        <div class="date-stack">
+          <div class="hijri" id="hijriDateText">جاري تحميل التاريخ الهجري...</div>
+          <div class="gregorian" id="gregorianDateText">جاري تحميل التاريخ الميلادي...</div>
+        </div>
+        <div class="digital-time" id="liveDigitalClock">00:00:00</div>
+      </div>
+    </header>
+
+    <!-- العمود الأيمن: مواقيت الصلاة + مفكرة المهام -->
+    <aside class="hud-column">
+      <section class="hud-card">
+        <div class="card-header">
+          <div class="card-title">🕌 مواقيت الصلاة (الرياض)</div>
+          <button class="mini-badge" id="adhanToggleBtn" onclick="toggleAdhanEnabled()">الأذان: مفعّل 🔊</button>
+        </div>
+
+        <div class="next-prayer-banner">
+          <div>
+            <div class="label">الصلاة القادمة</div>
+            <div class="name" id="nextPrayerName">--</div>
+          </div>
+          <div class="countdown" id="nextPrayerCountdown">--:--:--</div>
+        </div>
+
+        <div class="prayer-list">
+          <div class="prayer-row"><span>الفجر</span><span class="prayer-time-val" id="t-Fajr">--:--</span></div>
+          <div class="prayer-row"><span>الشروق</span><span class="prayer-time-val" id="t-Sunrise">--:--</span></div>
+          <div class="prayer-row"><span>الظهر</span><span class="prayer-time-val" id="t-Dhuhr">--:--</span></div>
+          <div class="prayer-row"><span>العصر</span><span class="prayer-time-val" id="t-Asr">--:--</span></div>
+          <div class="prayer-row"><span>المغرب</span><span class="prayer-time-val" id="t-Maghrib">--:--</span></div>
+          <div class="prayer-row"><span>العشاء</span><span class="prayer-time-val" id="t-Isha">--:--</span></div>
+        </div>
+
+        <button class="outline-btn" onclick="testAdhanSound()">تجربة صوت الأذان</button>
+      </section>
+
+      <section class="hud-card" style="flex:1;">
+        <div class="card-header">
+          <div class="card-title">📝 مهامي اليومية</div>
+          <button class="mini-badge" onclick="clearCompletedTodos()">مسح المنجز</button>
+        </div>
+
+        <div class="todo-input-row">
+          <input type="text" id="todoInput" placeholder="أضف مهمة جديدة..." onkeydown="if(event.key==='Enter') addTodoItem()">
+          <button class="gold-btn" onclick="addTodoItem()">إضافة</button>
+        </div>
+
+        <div class="todo-list" id="todoListContainer"></div>
+      </section>
+    </aside>
+
+    <!-- العمود الأوسط: بروجكتر الهولوجرام المستقل -->
+    <main class="center-projector-stage">
+      <div class="holo-core-assembly">
+        <div class="gyro-ring r1"></div>
+        <div class="gyro-ring r2"></div>
+        <div class="gyro-ring r3"></div>
+        <div class="holo-center-sphere">
+          <span class="sys-code">HUD 360</span>
+          <span class="sys-sub">ACTIVE</span>
+        </div>
+      </div>
+
+      <div class="projector-beam-cone"></div>
+      <div class="projector-emitter-base">
+        <div class="emitter-ring"></div>
+        <div class="emitter-lens"></div>
+      </div>
+    </main>
+
+    <!-- العمود الأيسر: قنوات القرآن والأخبار + الاختصارات -->
+    <aside class="hud-column">
+      <section class="hud-card">
+        <div class="card-header">
+          <div class="card-title">📺 البث المباشر (قرآن وأخبار)</div>
+          <span class="mini-badge">LIVE</span>
+        </div>
+
+        <div class="channels-tabs">
+          <button class="ch-btn active" onclick="switchLiveChannel('quran', this)">🕋 القرآن الكريم (مكة)</button>
+          <button class="ch-btn" onclick="switchLiveChannel('sunnah', this)">🕌 السنة النبوية</button>
+          <button class="ch-btn" onclick="switchLiveChannel('ekhbariya', this)">🇸🇦 قناة الإخبارية</button>
+          <button class="ch-btn" onclick="switchLiveChannel('aljazeera', this)">🌐 قناة الجزيرة</button>
+        </div>
+
+        <div class="live-player-frame">
+          <iframe id="liveStreamIframe"
+            src="https://www.youtube.com/embed/live_stream?channel=UCos52azQgu2Gw6sj-6IxoBg&autoplay=1&mute=1"
+            allow="autoplay; encrypted-media"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </section>
+
+      <section class="hud-card" style="flex:1;">
+        <div class="card-header">
+          <div class="card-title">⚡ اختصارات سريعة</div>
+        </div>
+
+        <div class="shortcuts-grid">
+          <a href="https://www.google.com" target="_blank" class="shortcut-tile">🔍 بحث جوجل</a>
+          <a href="https://www.youtube.com" target="_blank" class="shortcut-tile">▶️ يوتيوب</a>
+          <a href="https://web.whatsapp.com" target="_blank" class="shortcut-tile">💬 واتساب ويب</a>
+          <a href="https://mail.google.com" target="_blank" class="shortcut-tile">✉️ البريد الإلكتروني</a>
+          <a href="https://drive.google.com" target="_blank" class="shortcut-tile">📁 جوجل درايف</a>
+          <a href="https://calendar.google.com" target="_blank" class="shortcut-tile">📅 التقويم</a>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <script>
+    /* 1. الساعة والتاريخ */
+    function updateClockAndDates() {
+      const now = new Date();
+      document.getElementById('liveDigitalClock').innerText = now.toLocaleTimeString('en-US', {
+        hour12: true, hour: '2-digit', minute: '2-digit', second: '2-digit'
+      });
+
+      document.getElementById('gregorianDateText').innerText = now.toLocaleDateString('ar-SA', {
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+      });
+
+      try {
+        document.getElementById('hijriDateText').innerText = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', {
+          day: 'numeric', month: 'long', year: 'numeric'
+        }).format(now);
+      } catch (e) {
+        document.getElementById('hijriDateText').innerText = 'تقويم أم القرى — الرياض';
+      }
+    }
+    setInterval(updateClockAndDates, 1000);
+    updateClockAndDates();
+
+    /* 2. مواقيت الصلاة والأذان */
+    let prayerTimings = null;
+    let adhanEnabled = true;
+    let lastTriggeredPrayer = '';
+
+    const PRAYER_NAMES_AR = {
+      Fajr: 'الفجر', Dhuhr: 'الظهر', Asr: 'العصر', Maghrib: 'المغرب', Isha: 'العشاء'
+    };
+
+    async function fetchRiyadhPrayers() {
+      try {
+        const res = await fetch('https://api.aladhan.com/v1/timingsByCity?city=Riyadh&country=Saudi%20Arabia&method=4');
+        const json = await res.json();
+        if (json && json.data && json.data.timings) {
+          prayerTimings = json.data.timings;
+          ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'].forEach(key => {
+            const el = document.getElementById('t-' + key);
+            if (el) el.innerText = prayerTimings[key].split(' ')[0];
+          });
+        }
+      } catch (e) {}
+    }
+    fetchRiyadhPrayers();
+    setInterval(fetchRiyadhPrayers, 3600000);
+
+    function updatePrayerCountdown() {
+      if (!prayerTimings) return;
+      const now = new Date();
+      const order = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
+      let nextKey = null;
+      let nextDate = null;
+
+      for (const key of order) {
+        const [hh, mm] = prayerTimings[key].split(' ')[0].split(':').map(Number);
+        const pDate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hh, mm, 0);
+
+        if (now.getHours() === hh && now.getMinutes() === mm && now.getSeconds() === 0) {
+          const stamp = `${now.toDateString()}-${key}`;
+          if (lastTriggeredPrayer !== stamp) {
+            lastTriggeredPrayer = stamp;
+            triggerAdhanAlert(PRAYER_NAMES_AR[key]);
+          }
+        }
+
+        if (pDate > now && !nextDate) {
+          nextKey = key;
+          nextDate = pDate;
+        }
+      }
+
+      if (!nextDate) {
+        nextKey = 'Fajr';
+        const [hh, mm] = prayerTimings.Fajr.split(' ')[0].split(':').map(Number);
+        nextDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, hh, mm, 0);
+      }
+
+      document.getElementById('nextPrayerName').innerText = PRAYER_NAMES_AR[nextKey];
+      const diff = Math.max(0, Math.floor((nextDate - now) / 1000));
+      const h = String(Math.floor(diff / 3600)).padStart(2, '0');
+      const m = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
+      const s = String(diff % 60).padStart(2, '0');
+      document.getElementById('nextPrayerCountdown').innerText = `${h}:${m}:${s}`;
+    }
+    setInterval(updatePrayerCountdown, 1000);
+
+    function toggleAdhanEnabled() {
+      adhanEnabled = !adhanEnabled;
+      document.getElementById('adhanToggleBtn').innerText = adhanEnabled ? 'الأذان: مفعّل 🔊' : 'الأذان: صامت 🔇';
+      if (!adhanEnabled) stopAdhanAudio();
+    }
+
+    function triggerAdhanAlert(prayerName) {
+      const banner = document.getElementById('adhanAlert');
+      document.getElementById('adhanAlertText').innerText = `حان الآن موعد أذان ${prayerName} حسب توقيت الرياض`;
+      banner.classList.add('show');
+      if (adhanEnabled) {
+        const audio = document.getElementById('adhanAudio');
+        audio.currentTime = 0;
+        audio.play().catch(() => {});
+      }
+    }
+
+    function testAdhanSound() {
+      triggerAdhanAlert('التجربة');
+    }
+
+    function stopAdhanAudio() {
+      const audio = document.getElementById('adhanAudio');
+      audio.pause();
+      audio.currentTime = 0;
+      document.getElementById('adhanAlert').classList.remove('show');
+    }
+
+    /* 3. القنوات المباشرة */
+    const LIVE_CHANNELS = {
+      quran: "https://www.youtube.com/embed/live_stream?channel=UCos52azQgu2Gw6sj-6IxoBg&autoplay=1",
+      sunnah: "https://www.youtube.com/embed/live_stream?channel=UC2D2B4C2zX0-n6Y3M5G7z2w&autoplay=1",
+      ekhbariya: "https://www.youtube.com/embed/live_stream?channel=UCV01ajGl6nt09hUq0ogHDLA&autoplay=1",
+      aljazeera: "https://www.youtube.com/embed/live_stream?channel=UCfiwzLy-8yKzIbsmZTzxDgw&autoplay=1"
+    };
+
+    function switchLiveChannel(key, btnEl) {
+      document.querySelectorAll('.ch-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      document.getElementById('liveStreamIframe').src = LIVE_CHANNELS[key];
+    }
+
+    /* 4. مفكرة المهام اليومية */
+    let todos = [];
+    try {
+      const saved = localStorage.getItem('smart_desktop_todos_v1');
+      if (saved) todos = JSON.parse(saved);
+    } catch (e) {}
+
+    function renderTodos() {
+      const list = document.getElementById('todoListContainer');
+      if (todos.length === 0) {
+        list.innerHTML = `<div style="text-align:center;color:var(--text-muted);font-size:12px;padding:16px 0;">لا توجد مهام مسجلة حالياً</div>`;
+        return;
+      }
+      list.innerHTML = todos.map((t, idx) => `
+        <div class="todo-item ${t.done ? 'done' : ''}" onclick="toggleTodo(${idx})" style="cursor:pointer;">
+          <span>${t.done ? '✓ ' : '○ '}${t.text}</span>
+          <button class="mini-badge" onclick="event.stopPropagation();deleteTodo(${idx})">×</button>
+        </div>
+      `).join('');
+    }
+
+    function addTodoItem() {
+      const input = document.getElementById('todoInput');
+      const val = input.value.trim();
+      if (!val) return;
+      todos.unshift({ text: val, done: false });
+      input.value = '';
+      saveAndRenderTodos();
+    }
+
+    function toggleTodo(idx) {
+      todos[idx].done = !todos[idx].done;
+      saveAndRenderTodos();
+    }
+
+    function deleteTodo(idx) {
+      todos.splice(idx, 1);
+      saveAndRenderTodos();
+    }
+
+    function clearCompletedTodos() {
+      todos = todos.filter(t => !t.done);
+      saveAndRenderTodos();
+    }
+
+    function saveAndRenderTodos() {
+      try { localStorage.setItem('smart_desktop_todos_v1', JSON.stringify(todos)); } catch (e) {}
+      renderTodos();
+    }
+    renderTodos();
+  </script>
+</body>
+</html>
