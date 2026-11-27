@@ -11,11 +11,10 @@
   <style>
     :root {
       --void: #030407;
-      --hull: rgba(8, 12, 20, 0.78);
+      --hull: rgba(8, 12, 20, 0.82);
       --gold: #d4af37;
       --gold-bright: #ffe28a;
-      --gold-dim: rgba(212, 175, 55, 0.24);
-      --cyan-trace: rgba(56, 189, 248, 0.35);
+      --gold-dim: rgba(212, 175, 55, 0.25);
       --text: #f8fafc;
       --muted: #94a3b8;
     }
@@ -28,17 +27,14 @@
     }
 
     html, body {
-      width: 100vw;
-      height: 100vh;
+      width: 100%;
+      height: 100dvh;
       background-color: var(--void);
       color: var(--text);
       font-family: 'Cairo', sans-serif;
       overflow: hidden;
     }
 
-    /* =========================================================================
-       1. خلفية الفضاء العميق وشبكة الإسقاط الهولوجرامي
-       ========================================================================= */
     .starfield-canvas {
       position: fixed;
       inset: 0;
@@ -52,9 +48,9 @@
       z-index: 1;
       background:
         radial-gradient(ellipse at 50% 50%, rgba(212, 175, 55, 0.08) 0%, transparent 65%),
-        linear-gradient(to right, rgba(212, 175, 55, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(212, 175, 55, 0.04) 1px, transparent 1px);
-      background-size: 100% 100%, 54px 54px, 54px 54px;
+        linear-gradient(to right, rgba(212, 175, 55, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(212, 175, 55, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 52px 52px, 52px 52px;
       pointer-events: none;
     }
 
@@ -66,40 +62,36 @@
         to bottom,
         transparent 0px,
         transparent 3px,
-        rgba(0, 0, 0, 0.22) 4px
+        rgba(0, 0, 0, 0.2) 4px
       );
       pointer-events: none;
     }
 
-    /* إطار قمرة القيادة المحيطي */
     .cockpit-frame {
       position: relative;
       z-index: 5;
-      width: 100vw;
-      height: 100vh;
-      padding: 14px 18px;
+      width: 100%;
+      height: 100dvh;
+      padding: 12px 14px;
       display: grid;
-      grid-template-columns: 290px 1fr;
-      grid-template-rows: 74px 1fr 56px;
-      gap: 14px;
+      grid-template-columns: 225px 1fr;
+      grid-template-rows: 62px 1fr;
+      gap: 12px;
     }
 
-    /* =========================================================================
-       2. الألواح ذات الحواف الفضائية المشطوفة (Chamfered Holo Panels)
-       ========================================================================= */
     .sci-panel {
       position: relative;
       background: var(--hull);
       backdrop-filter: blur(14px);
       border: 1px solid var(--gold-dim);
       box-shadow:
-        inset 0 0 24px rgba(212, 175, 55, 0.06),
-        0 10px 35px rgba(0, 0, 0, 0.85);
+        inset 0 0 22px rgba(212, 175, 55, 0.06),
+        0 10px 30px rgba(0, 0, 0, 0.85);
       clip-path: polygon(
-        14px 0, calc(100% - 14px) 0,
-        100% 14px, 100% calc(100% - 14px),
-        calc(100% - 14px) 100%, 14px 100%,
-        0 calc(100% - 14px), 0 14px
+        12px 0, calc(100% - 12px) 0,
+        100% 12px, 100% calc(100% - 12px),
+        calc(100% - 12px) 100%, 12px 100%,
+        0 calc(100% - 12px), 0 12px
       );
     }
 
@@ -109,51 +101,47 @@
       inset: 0;
       border: 1px solid rgba(212, 175, 55, 0.35);
       clip-path: polygon(
-        14px 0, calc(100% - 14px) 0,
-        100% 14px, 100% calc(100% - 14px),
-        calc(100% - 14px) 100%, 14px 100%,
-        0 calc(100% - 14px), 0 14px
+        12px 0, calc(100% - 12px) 0,
+        100% 12px, 100% calc(100% - 12px),
+        calc(100% - 12px) 100%, 12px 100%,
+        0 calc(100% - 12px), 0 12px
       );
       pointer-events: none;
     }
 
-    /* =========================================================================
-       3. الأزرار الفضائية التكتيكية (Starship Console Keys)
-       ========================================================================= */
     .space-key {
       position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 9px 16px;
-      background: linear-gradient(180deg, rgba(24, 28, 38, 0.92) 0%, rgba(10, 12, 18, 0.96) 100%);
+      gap: 6px;
+      padding: 7px 12px;
+      background: linear-gradient(180deg, rgba(24, 28, 38, 0.94) 0%, rgba(10, 12, 18, 0.98) 100%);
       border: 1px solid rgba(212, 175, 55, 0.42);
       color: var(--gold-bright);
       font-family: 'Cairo', sans-serif;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 800;
       cursor: pointer;
-      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
-      box-shadow: inset 0 1px 0 rgba(255, 226, 138, 0.25), 0 4px 14px rgba(0, 0, 0, 0.7);
-      transition: all 0.18s ease;
+      white-space: nowrap;
+      clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+      box-shadow: inset 0 1px 0 rgba(255, 226, 138, 0.25), 0 4px 12px rgba(0, 0, 0, 0.7);
+      transition: all 0.16s ease;
     }
 
     .space-key::after {
       content: '';
-      width: 6px;
-      height: 6px;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
-      background: rgba(212, 175, 55, 0.45);
+      background: rgba(212, 175, 55, 0.5);
       box-shadow: 0 0 6px rgba(212, 175, 55, 0.5);
-      transition: all 0.2s;
     }
 
     .space-key:hover {
       background: linear-gradient(180deg, rgba(45, 38, 18, 0.95) 0%, rgba(18, 15, 8, 0.98) 100%);
       border-color: var(--gold-bright);
-      transform: translateY(-1px);
-      box-shadow: 0 0 18px rgba(212, 175, 55, 0.35);
+      box-shadow: 0 0 16px rgba(212, 175, 55, 0.35);
     }
 
     .space-key:active {
@@ -164,7 +152,6 @@
       background: linear-gradient(135deg, #ffe28a 0%, #d4af37 60%, #9a7818 100%);
       color: #050505;
       border-color: #ffffff;
-      box-shadow: 0 0 24px rgba(212, 175, 55, 0.65);
     }
 
     .space-key.active::after {
@@ -172,77 +159,37 @@
       box-shadow: none;
     }
 
-    /* =========================================================================
-       4. الشريط العلوي (شريط الملاحة والزمن)
-       ========================================================================= */
     .top-telemetry-deck {
       grid-column: 1 / -1;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 0 24px;
+      padding: 0 16px;
+      gap: 10px;
+      overflow: visible;
+      z-index: 40;
     }
 
-    .ship-id-badge {
+    .chrono-group {
       display: flex;
       align-items: center;
-      gap: 12px;
-    }
-
-    .reactor-dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: var(--gold);
-      box-shadow: 0 0 14px var(--gold), 0 0 28px var(--gold);
-      animation: pulseCore 2s infinite;
-    }
-
-    @keyframes pulseCore {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.3); opacity: 0.45; }
-    }
-
-    .ship-title-stack {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .ship-title-stack .code {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 13px;
-      font-weight: 900;
-      letter-spacing: 2px;
-      color: var(--gold-bright);
-    }
-
-    .ship-title-stack .coords {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 9.5px;
-      color: var(--muted);
-      letter-spacing: 1px;
-    }
-
-    .chrono-center {
-      display: flex;
-      align-items: center;
-      gap: 22px;
+      gap: 14px;
     }
 
     .chrono-digits {
       font-family: 'Orbitron', sans-serif;
-      font-size: 28px;
+      font-size: 22px;
       font-weight: 900;
       color: var(--gold-bright);
-      text-shadow: 0 0 20px rgba(212, 175, 55, 0.55);
+      text-shadow: 0 0 16px rgba(212, 175, 55, 0.5);
       direction: ltr;
     }
 
     .chrono-dates {
-      font-size: 12.5px;
-      line-height: 1.4;
+      font-size: 11px;
+      line-height: 1.3;
       border-right: 1px solid var(--gold-dim);
-      padding-right: 16px;
+      padding-right: 12px;
     }
 
     .chrono-dates .hijri {
@@ -252,20 +199,72 @@
 
     .chrono-dates .greg {
       color: var(--muted);
-      font-size: 11.5px;
     }
 
-    .deck-actions {
+    .channels-dropdown-wrap {
+      position: relative;
+      display: inline-block;
+    }
+
+    .channels-dropdown-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 225px;
+      background: rgba(6, 9, 16, 0.97);
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.95), 0 0 24px rgba(212, 175, 55, 0.25);
+      padding: 8px;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 150;
+      clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+    }
+
+    .channels-dropdown-menu.open {
+      display: flex;
+    }
+
+    .ch-menu-item {
+      width: 100%;
       display: flex;
       align-items: center;
-      gap: 10px;
+      justify-content: space-between;
+      padding: 8px 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      color: #f1f5f9;
+      font-family: 'Cairo', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: right;
+      transition: all 0.15s;
     }
 
-    /* =========================================================================
-       5. عمود الصلاة والتوقيت (يمين)
-       ========================================================================= */
+    .ch-menu-item:hover {
+      background: rgba(212, 175, 55, 0.18);
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    .ch-menu-item.selected {
+      background: linear-gradient(135deg, rgba(255, 226, 138, 0.22), rgba(212, 175, 55, 0.12));
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+      font-weight: 800;
+    }
+
+    .deck-tools-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
     .prayer-nav-pod {
-      padding: 16px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -275,62 +274,59 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       color: var(--gold);
-      letter-spacing: 0.5px;
       border-bottom: 1px solid var(--gold-dim);
-      padding-bottom: 8px;
+      padding-bottom: 6px;
     }
 
     .beacon-countdown-box {
-      position: relative;
       background: radial-gradient(circle at center, rgba(212, 175, 55, 0.18) 0%, rgba(8, 10, 16, 0.95) 85%);
       border: 1px solid rgba(212, 175, 55, 0.45);
-      padding: 12px;
+      padding: 9px 8px;
       text-align: center;
-      clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+      clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
     }
 
     .beacon-countdown-box .lbl {
-      font-size: 11px;
+      font-size: 10px;
       color: var(--muted);
     }
 
     .beacon-countdown-box .p-name {
-      font-size: 20px;
+      font-size: 17px;
       font-weight: 900;
       color: var(--gold-bright);
+      line-height: 1.2;
     }
 
     .beacon-countdown-box .p-timer {
       font-family: 'Orbitron', sans-serif;
-      font-size: 18px;
+      font-size: 15px;
       font-weight: 800;
       color: #ffffff;
       direction: ltr;
-      text-shadow: 0 0 12px rgba(255, 255, 255, 0.35);
     }
 
     .prayer-matrix {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 5px;
     }
 
     .matrix-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 8px 12px;
+      padding: 6px 10px;
       background: rgba(255, 255, 255, 0.025);
       border-right: 2px solid transparent;
-      font-size: 13.5px;
-      transition: all 0.2s;
+      font-size: 12.5px;
     }
 
     .matrix-row.active {
-      background: rgba(212, 175, 55, 0.16);
+      background: rgba(212, 175, 55, 0.18);
       border-right: 3px solid var(--gold-bright);
       color: var(--gold-bright);
       font-weight: 800;
@@ -338,27 +334,16 @@
 
     .matrix-row .time {
       font-family: 'Orbitron', sans-serif;
-      font-size: 12.5px;
+      font-size: 11.5px;
       direction: ltr;
     }
 
-    /* =========================================================================
-       6. شاشة العرض الهولوجرامية العملاقة (Viewport)
-       ========================================================================= */
     .main-viewport-hull {
-      padding: 14px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
       position: relative;
       overflow: hidden;
-    }
-
-    .channel-selector-deck {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
     }
 
     .holo-screen-canvas {
@@ -372,32 +357,46 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px);
+      clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
     }
 
-    /* زوايا التهديف الفضائية فوق الشاشة */
+    .active-channel-hud-tag {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      z-index: 15;
+      background: rgba(5, 8, 14, 0.78);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      padding: 4px 12px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      backdrop-filter: blur(6px);
+      clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+      pointer-events: none;
+    }
+
     .hud-reticle-corner {
       position: absolute;
-      width: 26px;
-      height: 26px;
+      width: 24px;
+      height: 24px;
       border-color: var(--gold);
       border-style: solid;
       z-index: 12;
       pointer-events: none;
       opacity: 0.75;
     }
-    .rc-tl { top: 12px; left: 12px; border-width: 2px 0 0 2px; }
-    .rc-tr { top: 12px; right: 12px; border-width: 2px 2px 0 0; }
-    .rc-bl { bottom: 12px; left: 12px; border-width: 0 0 2px 2px; }
-    .rc-br { bottom: 12px; right: 12px; border-width: 0 2px 2px 0; }
+    .rc-tl { top: 10px; left: 10px; border-width: 2px 0 0 2px; }
+    .rc-tr { top: 10px; right: 10px; border-width: 2px 2px 0 0; }
+    .rc-bl { bottom: 10px; left: 10px; border-width: 0 0 2px 2px; }
+    .rc-br { bottom: 10px; right: 10px; border-width: 0 2px 2px 0; }
 
     .laser-sweep {
       position: absolute;
       left: 0;
       right: 0;
       height: 2px;
-      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.5), transparent);
-      box-shadow: 0 0 14px rgba(212, 175, 55, 0.45);
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.45), transparent);
       z-index: 11;
       pointer-events: none;
       animation: sweepBeam 7s linear infinite;
@@ -405,8 +404,8 @@
 
     @keyframes sweepBeam {
       0% { top: 0%; opacity: 0; }
-      10% { opacity: 0.65; }
-      90% { opacity: 0.65; }
+      10% { opacity: 0.6; }
+      90% { opacity: 0.6; }
       100% { top: 100%; opacity: 0; }
     }
 
@@ -417,106 +416,81 @@
       background: #000;
     }
 
-    /* مفاعل الهولوجرام ثلاثي الأبعاد عند تفعيل وضع السكون الفضائي */
-    .holo-reactor-mode {
+    /* وضع بروجكتر الهولوجرام بالفيديوهات الثلاثة */
+    .holo-projector-mode {
       display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       width: 100%;
       height: 100%;
-      background: radial-gradient(circle at center, rgba(212, 175, 55, 0.16) 0%, #020305 72%);
+      background: radial-gradient(ellipse at 50% 85%, rgba(212, 175, 55, 0.16) 0%, #020305 72%);
       position: relative;
     }
 
-    .holo-reactor-mode.active {
+    .holo-projector-mode.active {
       display: flex;
     }
 
-    .gyro-orbit-1 {
-      position: absolute;
-      width: 310px;
-      height: 310px;
-      border-radius: 50%;
-      border: 1.5px dashed rgba(212, 175, 55, 0.45);
-      animation: rotCW 26s linear infinite;
+    .holo-vid-container {
+      width: 100%;
+      height: 86%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 80%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 80%, transparent 100%);
     }
 
-    .gyro-orbit-2 {
-      position: absolute;
-      width: 240px;
-      height: 240px;
-      border-radius: 50%;
-      border: 2px solid rgba(255, 226, 138, 0.55);
-      border-left-color: transparent;
-      border-right-color: transparent;
-      animation: rotCCW 14s linear infinite;
+    #holoProjectorVideo {
+      height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+      transition: opacity 0.25s ease;
     }
 
-    .gyro-orbit-3 {
+    .projector-emitter-base {
       position: absolute;
-      width: 175px;
-      height: 175px;
-      border-radius: 50%;
-      border: 1px dotted rgba(56, 189, 248, 0.55);
-      animation: rotCW 9s linear infinite;
-    }
-
-    .reactor-nucleus {
-      width: 118px;
-      height: 118px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #fff9db 0%, #d4af37 50%, #3d2c05 100%);
-      box-shadow: 0 0 50px rgba(212, 175, 55, 0.75), inset 0 0 20px rgba(255, 255, 255, 0.5);
+      bottom: 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      color: #050505;
-      font-family: 'Orbitron', sans-serif;
-      font-weight: 900;
-      font-size: 14px;
-      letter-spacing: 1px;
+      pointer-events: none;
+    }
+
+    .emitter-lens {
+      width: 160px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, #fff3c4 0%, #d4af37 50%, transparent 80%);
+      box-shadow: 0 0 35px rgba(212, 175, 55, 0.9);
+    }
+
+    .emitter-ring {
+      position: absolute;
+      top: -8px;
+      width: 240px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px dashed rgba(212, 175, 55, 0.45);
+      animation: rotCW 14s linear infinite;
     }
 
     @keyframes rotCW { 100% { transform: rotate(360deg); } }
-    @keyframes rotCCW { 100% { transform: rotate(-360deg); } }
 
-    /* =========================================================================
-       7. وحدة التحكم السفلية (Docking Console Bar)
-       ========================================================================= */
-    .bottom-console-dock {
-      grid-column: 1 / -1;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 20px;
-    }
-
-    .dock-keys-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .telemetry-status {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 11px;
-      color: var(--gold);
-      letter-spacing: 1.5px;
-    }
-
-    /* نافذة داخلية عائمة لفتح الأدوات دون مغادرة الشاشة */
     .inscreen-drawer {
       position: fixed;
-      inset: 95px 320px 78px 30px;
-      z-index: 60;
+      top: 84px;
+      left: 26px;
+      width: 360px;
+      max-height: calc(100dvh - 105px);
+      z-index: 80;
       background: rgba(6, 9, 16, 0.96);
       border: 1.5px solid var(--gold);
       box-shadow: 0 0 50px rgba(0, 0, 0, 0.95), 0 0 30px rgba(212, 175, 55, 0.25);
       display: none;
       flex-direction: column;
-      clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 18px, 100% calc(100% - 18px), calc(100% - 18px) 100%, 18px 100%, 0 calc(100% - 18px), 0 18px);
+      clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
     }
 
     .inscreen-drawer.open {
@@ -527,32 +501,30 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 18px;
+      padding: 10px 14px;
       border-bottom: 1px solid var(--gold-dim);
       background: rgba(212, 175, 55, 0.1);
     }
 
     .drawer-body {
-      flex: 1;
-      padding: 16px;
+      padding: 14px;
       overflow-y: auto;
     }
 
-    /* تنبيه الأذان الفضائي */
     .adhan-holo-alert {
       position: fixed;
-      top: 22px;
+      top: 18px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 200;
       background: rgba(10, 12, 18, 0.96);
       border: 1.5px solid var(--gold-bright);
-      padding: 12px 26px;
+      padding: 10px 22px;
       display: none;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       box-shadow: 0 0 40px rgba(212, 175, 55, 0.65);
-      clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0 50%);
+      clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0 50%);
     }
 
     .adhan-holo-alert.show {
@@ -562,15 +534,16 @@
     @media (max-width: 900px) {
       .cockpit-frame {
         grid-template-columns: 1fr;
-        grid-template-rows: 68px auto 1fr auto;
+        grid-template-rows: auto auto 1fr;
         overflow-y: auto;
+      }
+      .top-telemetry-deck {
+        padding: 8px 12px;
+        flex-wrap: wrap;
       }
       .prayer-matrix {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-      }
-      .inscreen-drawer {
-        inset: 80px 14px 70px 14px;
       }
     }
   </style>
@@ -581,27 +554,18 @@
   <div class="holo-perspective-grid"></div>
   <div class="crt-scanlines"></div>
 
-  <!-- تنبيه دخول وقت الصلاة والأذان -->
   <div class="adhan-holo-alert" id="adhanAlert">
-    <span style="font-size:20px;">🕌</span>
-    <span id="adhanAlertMsg" style="font-weight:800;color:var(--gold-bright);">حان الآن موعد أذان الصلاة حسب توقيت الرياض</span>
-    <button class="space-key" onclick="stopAdhan()">إيقاف الصوت</button>
+    <span style="font-size:18px;">🕌</span>
+    <span id="adhanAlertMsg" style="font-weight:800;color:var(--gold-bright);font-size:13px;">حان الآن موعد أذان الصلاة</span>
+    <button class="space-key" onclick="stopAdhan()">إيقاف</button>
   </div>
 
   <audio id="adhanAudio" preload="auto" src="https://www.islamcan.com/audio/adhan/azan1.mp3"></audio>
 
   <div class="cockpit-frame">
-    <!-- 1. الشريط العلوي: الساعة والملاحة -->
+    <!-- 1. الشريط العلوي الموحّد -->
     <header class="sci-panel top-telemetry-deck">
-      <div class="ship-id-badge">
-        <div class="reactor-dot"></div>
-        <div class="ship-title-stack">
-          <span class="code">HOLO-BRIDGE // OS</span>
-          <span class="coords">SECTOR: RIYADH 24.7136° N</span>
-        </div>
-      </div>
-
-      <div class="chrono-center">
+      <div class="chrono-group">
         <div class="chrono-digits" id="chronoDigits">00:00:00</div>
         <div class="chrono-dates">
           <div class="hijri" id="hijriDate">--</div>
@@ -609,18 +573,50 @@
         </div>
       </div>
 
-      <div class="deck-actions">
-        <button class="space-key" id="soundFxBtn" onclick="toggleUiSound()">النقر الصوتي: ON</button>
+      <div class="deck-tools-bar">
+        <div class="channels-dropdown-wrap" id="channelsDropdownWrap">
+          <button class="space-key active" id="channelsDropdownBtn" onclick="toggleChannelsMenu(event)">
+            📡 قنوات ▾
+          </button>
+          <div class="channels-dropdown-menu" id="channelsDropdownMenu">
+            <button class="ch-menu-item selected" onclick="selectChannel('quran', '🕋 القرآن الكريم (مكة)', this)">
+              <span>🕋 القرآن الكريم (مكة)</span><span>LIVE</span>
+            </button>
+            <button class="ch-menu-item" onclick="selectChannel('sunnah', '🕌 السنة النبوية', this)">
+              <span>🕌 السنة النبوية</span><span>LIVE</span>
+            </button>
+            <button class="ch-menu-item" onclick="selectChannel('ekhbariya', '🇸🇦 قناة الإخبارية', this)">
+              <span>🇸🇦 قناة الإخبارية</span><span>LIVE</span>
+            </button>
+            <button class="ch-menu-item" onclick="selectChannel('alarabiya', '📺 قناة العربية', this)">
+              <span>📺 قناة العربية</span><span>LIVE</span>
+            </button>
+            <button class="ch-menu-item" onclick="selectChannel('alhadath', '⚡ قناة الحدث', this)">
+              <span>⚡ قناة الحدث</span><span>LIVE</span>
+            </button>
+            <button class="ch-menu-item" onclick="selectChannel('aljazeera', '🌐 قناة الجزيرة', this)">
+              <span>🌐 قناة الجزيرة</span><span>LIVE</span>
+            </button>
+            <button class="ch-menu-item" onclick="selectChannel('projector', '⚛️ بروجكتر الهولوجرام', this)">
+              <span>⚛️ بروجكتر الهولوجرام</span><span>3D</span>
+            </button>
+          </div>
+        </div>
+
+        <button class="space-key" onclick="openDrawer('notes')">📝 المهام</button>
+        <button class="space-key" onclick="openDrawer('calc')">🧮 الحاسبة</button>
+        <button class="space-key" onclick="openDrawer('timer')">⏱️ المؤقت</button>
+
         <button class="space-key" id="adhanStateBtn" onclick="toggleAdhan()">الأذان: ON</button>
-        <button class="space-key" onclick="toggleFullScreen()">ملء الشاشة</button>
+        <button class="space-key" onclick="toggleFullScreen()">⛶ ملء الشاشة</button>
       </div>
     </header>
 
-    <!-- 2. العمود الجانبي الأيمن: منارة مواقيت الصلاة -->
+    <!-- 2. عمود الصلاة المدمج -->
     <aside class="sci-panel prayer-nav-pod">
       <div class="pod-header">
         <span>◈ منارة الصلاة</span>
-        <span style="font-family:'Orbitron',sans-serif;font-size:10px;">UMM AL-QURA</span>
+        <span style="font-family:'Orbitron',sans-serif;font-size:9px;">RIYADH</span>
       </div>
 
       <div class="beacon-countdown-box">
@@ -638,20 +634,13 @@
         <div class="matrix-row" id="row-Isha"><span>العشاء</span><span class="time" id="t-Isha">--:--</span></div>
       </div>
 
-      <button class="space-key" style="width:100%;" onclick="testAdhan()">اختبار نداء الأذان</button>
+      <button class="space-key" style="width:100%;font-size:11px;padding:6px;" onclick="testAdhan()">اختبار الأذان</button>
     </aside>
 
-    <!-- 3. شاشة العرض الهولوجرامية الرئيسية -->
+    <!-- 3. شاشة العرض الهولوجرامية العملاقة -->
     <main class="sci-panel main-viewport-hull">
-      <div class="channel-selector-deck">
-        <button class="space-key active" onclick="switchChannel('quran', this)">🕋 القرآن الكريم</button>
-        <button class="space-key" onclick="switchChannel('sunnah', this)">🕌 السنة النبوية</button>
-        <button class="space-key" onclick="switchChannel('ekhbariya', this)">🇸🇦 الإخبارية</button>
-        <button class="space-key" onclick="switchChannel('aljazeera', this)">🌐 الجزيرة</button>
-        <button class="space-key" onclick="switchChannel('reactor', this)">⚛️ مفاعل الهولوجرام</button>
-      </div>
-
       <div class="holo-screen-canvas">
+        <div class="active-channel-hud-tag" id="activeChannelTag">🕋 القرآن الكريم (مكة) • LIVE</div>
         <div class="hud-reticle-corner rc-tl"></div>
         <div class="hud-reticle-corner rc-tr"></div>
         <div class="hud-reticle-corner rc-bl"></div>
@@ -660,83 +649,60 @@
 
         <video id="tvStreamPlayer" controls autoplay playsinline></video>
 
-        <div class="holo-reactor-mode" id="holoReactorView">
-          <div class="gyro-orbit-1"></div>
-          <div class="gyro-orbit-2"></div>
-          <div class="gyro-orbit-3"></div>
-          <div class="reactor-nucleus">
-            <span>CORE</span>
-            <span style="font-size:10px;">ONLINE</span>
+        <!-- وضع بروجكتر الهولوجرام بالفيديوهات الثلاثة -->
+        <div class="holo-projector-mode" id="holoProjectorView">
+          <div class="holo-vid-container">
+            <video id="holoProjectorVideo" muted playsinline preload="auto"></video>
+          </div>
+          <div class="projector-emitter-base">
+            <div class="emitter-ring"></div>
+            <div class="emitter-lens"></div>
           </div>
         </div>
       </div>
     </main>
-
-    <!-- 4. وحدة التحكم السفلية (أزرار فضائية تفتح داخل الشاشة) -->
-    <footer class="sci-panel bottom-console-dock">
-      <div class="dock-keys-group">
-        <button class="space-key" onclick="openDrawer('notes')">📝 سجل المهام</button>
-        <button class="space-key" onclick="openDrawer('calc')">🧮 حاسبة القياس</button>
-        <button class="space-key" onclick="openDrawer('timer')">⏱️ مؤقت التركيز</button>
-      </div>
-      <div class="telemetry-status">SYS-LINK: OPTIMAL // NO EXTERNAL POPUPS</div>
-    </footer>
   </div>
 
-  <!-- نافذة داخلية عائمة للأدوات دون مغادرة الشاشة -->
+  <!-- نافذة الأدوات العائمة -->
   <div class="inscreen-drawer" id="holoDrawer">
     <div class="drawer-header">
-      <span id="drawerTitle" style="font-weight:800;color:var(--gold-bright);">وحدة النظام</span>
-      <button class="space-key" onclick="closeDrawer()">إغلاق ✕</button>
+      <span id="drawerTitle" style="font-weight:800;color:var(--gold-bright);font-size:13px;">وحدة النظام</span>
+      <button class="space-key" style="padding:4px 10px;" onclick="closeDrawer()">إغلاق ✕</button>
     </div>
     <div class="drawer-body" id="drawerBody"></div>
   </div>
 
   <script>
-    /* =========================================================================
-       1. مولّد الأصوات الفضائية للأزرار (Web Audio Synthesizer)
-       ========================================================================= */
-    let soundFxEnabled = true;
+    /* 1. الصوت الفضائي للأزرار */
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-
     function playSciFiClick() {
-      if (!soundFxEnabled) return;
       try {
         if (audioCtx.state === 'suspended') audioCtx.resume();
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = 'triangle';
         osc.frequency.setValueAtTime(680, audioCtx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(220, audioCtx.currentTime + 0.08);
-        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
+        osc.frequency.exponentialRampToValueAtTime(220, audioCtx.currentTime + 0.07);
+        gain.gain.setValueAtTime(0.07, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.07);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
         osc.start();
-        osc.stop(audioCtx.currentTime + 0.08);
+        osc.stop(audioCtx.currentTime + 0.07);
       } catch (e) {}
     }
-
     document.addEventListener('click', (e) => {
-      if (e.target.closest('.space-key')) playSciFiClick();
+      if (e.target.closest('.space-key') || e.target.closest('.ch-menu-item')) playSciFiClick();
     });
 
-    function toggleUiSound() {
-      soundFxEnabled = !soundFxEnabled;
-      document.getElementById('soundFxBtn').innerText = soundFxEnabled ? 'النقر الصوتي: ON' : 'النقر الصوتي: OFF';
-    }
-
-    /* =========================================================================
-       2. خلفية النجوم المتحركة في الفضاء
-       ========================================================================= */
+    /* 2. خلفية النجوم */
     const starCanvas = document.getElementById('starfield');
     const sCtx = starCanvas.getContext('2d');
     let stars = [];
-
     function initStars() {
       starCanvas.width = window.innerWidth;
       starCanvas.height = window.innerHeight;
-      stars = Array.from({ length: 75 }, () => ({
+      stars = Array.from({ length: 70 }, () => ({
         x: Math.random() * starCanvas.width,
         y: Math.random() * starCanvas.height,
         r: Math.random() * 1.4 + 0.3,
@@ -746,7 +712,6 @@
     }
     window.addEventListener('resize', initStars);
     initStars();
-
     function drawStars() {
       sCtx.clearRect(0, 0, starCanvas.width, starCanvas.height);
       stars.forEach(s => {
@@ -761,9 +726,7 @@
     }
     drawStars();
 
-    /* =========================================================================
-       3. الساعة والتاريخ الهجري والميلادي
-       ========================================================================= */
+    /* 3. الساعة والتاريخ */
     function updateChrono() {
       const now = new Date();
       document.getElementById('chronoDigits').innerText = now.toLocaleTimeString('en-US', {
@@ -781,37 +744,84 @@
     setInterval(updateChrono, 1000);
     updateChrono();
 
-    /* =========================================================================
-       4. مشغّل البث المباشر داخل الشاشة (بدون يوتيوب أو نوافذ خارجية)
-       ========================================================================= */
+    /* 4. قائمة تشغيل البروجكتر الثلاثية بالتتابع التلقائي */
+    const HOLO_PLAYLIST = [
+      "logo-reveal.mp4",
+      "video_1.mp4.mp4",
+      "video_2.mp4"
+    ];
+    let currentHoloVid = 0;
+    const holoVideoEl = document.getElementById('holoProjectorVideo');
+
+    HOLO_PLAYLIST.forEach((src, i) => {
+      if (i > 0) {
+        const link = document.createElement('link');
+        link.rel = 'preload';
+        link.as = 'video';
+        link.href = src;
+        document.head.appendChild(link);
+      }
+    });
+
+    if (holoVideoEl) {
+      holoVideoEl.src = HOLO_PLAYLIST[0];
+      holoVideoEl.addEventListener('ended', () => {
+        currentHoloVid = (currentHoloVid + 1) % HOLO_PLAYLIST.length;
+        holoVideoEl.style.opacity = '0.25';
+        setTimeout(() => {
+          holoVideoEl.src = HOLO_PLAYLIST[currentHoloVid];
+          holoVideoEl.play().catch(() => {});
+          holoVideoEl.style.opacity = '1';
+        }, 180);
+      });
+    }
+
+    /* 5. قائمة القنوات المنسدلة وبث القنوات المباشر */
     const STREAM_SOURCES = {
       quran: "https://win.holol.com/live/quran/playlist.m3u8",
       sunnah: "https://win.holol.com/live/sunnah/playlist.m3u8",
       ekhbariya: "https://shls-live-enc.edgenextcdn.net/out/v1/2821c34c912d425293877b4059a5d32c/index.m3u8",
+      alarabiya: "https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8",
+      alhadath: "https://av.alarabiya.net/alarabiapublish/alhadath.smil/playlist.m3u8",
       aljazeera: "https://live-hls-web-aja.getaj.net/AJA/index.m3u8"
     };
 
     let hls = null;
     const videoPlayer = document.getElementById('tvStreamPlayer');
-    const reactorView = document.getElementById('holoReactorView');
+    const projectorView = document.getElementById('holoProjectorView');
 
-    function switchChannel(key, btnEl) {
-      document.querySelectorAll('.channel-selector-deck .space-key').forEach(b => b.classList.remove('active'));
-      if (btnEl) btnEl.classList.add('active');
+    function toggleChannelsMenu(e) {
+      e.stopPropagation();
+      document.getElementById('channelsDropdownMenu').classList.toggle('open');
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#channelsDropdownWrap')) {
+        document.getElementById('channelsDropdownMenu').classList.remove('open');
+      }
+    });
+
+    function selectChannel(key, label, itemEl) {
+      document.querySelectorAll('.ch-menu-item').forEach(i => i.classList.remove('selected'));
+      if (itemEl) itemEl.classList.add('selected');
+      document.getElementById('channelsDropdownMenu').classList.remove('open');
+      document.getElementById('activeChannelTag').innerText = label + (key === 'projector' ? '' : ' • LIVE');
 
       if (hls) {
         hls.destroy();
         hls = null;
       }
 
-      if (key === 'reactor') {
+      if (key === 'projector') {
         videoPlayer.pause();
         videoPlayer.style.display = 'none';
-        reactorView.classList.add('active');
+        projectorView.classList.add('active');
+        if (holoVideoEl) holoVideoEl.play().catch(() => {});
         return;
       }
 
-      reactorView.classList.remove('active');
+      if (holoVideoEl) holoVideoEl.pause();
+      projectorView.classList.remove('active');
       videoPlayer.style.display = 'block';
       const url = STREAM_SOURCES[key];
 
@@ -827,12 +837,10 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      switchChannel('quran', document.querySelector('.channel-selector-deck .space-key'));
+      selectChannel('quran', '🕋 القرآن الكريم (مكة)', document.querySelector('.ch-menu-item'));
     });
 
-    /* =========================================================================
-       5. مواقيت الصلاة والأذان التلقائي (الرياض)
-       ========================================================================= */
+    /* 6. مواقيت الصلاة والأذان */
     let prayerData = null;
     let adhanActive = true;
     let lastAdhanStamp = '';
@@ -923,9 +931,7 @@
       videoPlayer.muted = false;
     }
 
-    /* =========================================================================
-       6. الأدوات الداخلية المدمجة في شريط التحكم السفلي (بدون نوافذ خارجية)
-       ========================================================================= */
+    /* 7. الأدوات الثلاث (المهام، الحاسبة، المؤقت) */
     let focusInterval = null;
     let focusSeconds = 1500;
 
@@ -939,36 +945,38 @@
         title.innerText = '📝 سجل المهام الهولوجرامي';
         const saved = JSON.parse(localStorage.getItem('holo_notes_v1') || '[]');
         body.innerHTML = `
-          <div style="display:flex;gap:8px;margin-bottom:12px;">
-            <input id="noteInp" type="text" placeholder="اكتب مهمة جديدة..." style="flex:1;padding:9px;background:#0d111a;border:1px solid var(--gold);color:#fff;font-family:'Cairo';">
+          <div style="display:flex;gap:6px;margin-bottom:10px;">
+            <input id="noteInp" type="text" placeholder="اكتب مهمة جديدة..." onkeydown="if(event.key==='Enter') addNote()" style="flex:1;padding:8px;background:#0d111a;border:1px solid var(--gold);color:#fff;font-family:'Cairo';font-size:12px;">
             <button class="space-key" onclick="addNote()">إضافة</button>
           </div>
-          <div id="notesList" style="display:flex;flex-direction:column;gap:8px;">
-            ${saved.map((n, i) => `
-              <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:rgba(255,255,255,0.04);border-right:2px solid var(--gold);">
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            ${saved.length ? saved.map((n, i) => `
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:rgba(255,255,255,0.04);border-right:2px solid var(--gold);font-size:12px;">
                 <span>${n}</span>
-                <button class="space-key" onclick="delNote(${i})">حذف</button>
+                <button class="space-key" style="padding:3px 8px;" onclick="delNote(${i})">حذف</button>
               </div>
-            `).join('')}
+            `).join('') : '<div style="color:var(--muted);font-size:12px;text-align:center;padding:12px;">لا توجد مهام مسجلة</div>'}
           </div>
         `;
       } else if (type === 'calc') {
         title.innerText = '🧮 حاسبة القياس السريعة';
         body.innerHTML = `
-          <input id="calcDisp" type="text" readonly style="width:100%;padding:12px;font-family:'Orbitron';font-size:20px;text-align:left;background:#05070c;border:1px solid var(--gold);color:var(--gold-bright);margin-bottom:10px;">
-          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">
+          <input id="calcDisp" type="text" readonly style="width:100%;padding:10px;font-family:'Orbitron';font-size:18px;text-align:left;background:#05070c;border:1px solid var(--gold);color:var(--gold-bright);margin-bottom:8px;">
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
             ${['7','8','9','/','4','5','6','*','1','2','3','-','C','0','=','+'].map(k => `
-              <button class="space-key" style="padding:14px;font-family:'Orbitron';font-size:15px;" onclick="pressCalc('${k}')">${k}</button>
+              <button class="space-key" style="padding:11px;font-family:'Orbitron';font-size:14px;" onclick="pressCalc('${k}')">${k}</button>
             `).join('')}
           </div>
         `;
       } else if (type === 'timer') {
-        title.innerText = '⏱️ مؤقت التركيز العميق (25 دقيقة)';
+        title.innerText = '⏱️ مؤقت التركيز العميق';
+        const m = String(Math.floor(focusSeconds / 60)).padStart(2, '0');
+        const s = String(focusSeconds % 60).padStart(2, '0');
         body.innerHTML = `
-          <div style="text-align:center;padding:20px 0;">
-            <div id="focusTimerVal" style="font-family:'Orbitron';font-size:42px;font-weight:900;color:var(--gold-bright);margin-bottom:18px;">25:00</div>
-            <div style="display:flex;justify-content:center;gap:12px;">
-              <button class="space-key" onclick="startFocusTimer()">بدء المؤقت</button>
+          <div style="text-align:center;padding:14px 0;">
+            <div id="focusTimerVal" style="font-family:'Orbitron';font-size:36px;font-weight:900;color:var(--gold-bright);margin-bottom:14px;">${m}:${s}</div>
+            <div style="display:flex;justify-content:center;gap:10px;">
+              <button class="space-key" onclick="startFocusTimer()">بدء</button>
               <button class="space-key" onclick="resetFocusTimer()">إعادة ضبط</button>
             </div>
           </div>
